@@ -1,0 +1,231 @@
+@use './shop';
+@use './general';
+@use './tooltip';
+@use './emmet';
+@use './marktwin';
+@import 'vue-toast-notification/dist/theme-bootstrap.css';
+
+/*.v-toast__item--success{background-color:#181a6c}
+.v-toast__item--info{background-color:#181a6c}
+.v-toast__item--warning{background-color:#181a6c}
+.v-toast__item--error{background-color:#181a6c}
+.v-toast__item--default{background-color:#181a6c}*/
+
+/*.v-toast__text {
+	margin: 1em;
+}*/
+.v-toast__item {
+	background: rgb(201, 124, 72);
+	background: linear-gradient(0deg, rgba(201, 124, 72, 1) 15%, rgba(178, 96, 58, 1) 100%);
+	border: 1px solid #8d3e17;
+	box-shadow:
+		2px 4px 9px 0 rgba(125, 86, 36, 0.5),
+		inset 0 0 0 1px #f9c825,
+		inset 0 0 4px 1px #8d3e17;
+	cursor: pointer;
+	padding-left: 1em;
+	padding-right: 1em;
+	gap: 1em;
+
+	.v-toast__icon {
+		background: url("../assets/icons/small_edit.webp") no-repeat;
+		width: 12px;
+    min-width: auto;
+    height: 12px;
+    background-size: 12px;
+    margin-left: 0;
+	}
+
+	.v-toast__text {
+		padding: 0; //1.5em 1em;
+	}
+
+	&.v-toast__item--error .v-toast__icon {
+		background: url("../assets/icons/small_delete.webp") no-repeat;
+	}
+
+	&.v-toast__item--success .v-toast__icon {
+		background: url("../assets/icons/small_missDone.webp") no-repeat;
+	}
+}
+
+.text-icon {
+	width: 18px;
+	vertical-align: bottom;
+}
+
+@font-face {
+	font-family: 'Berlin Sans FB Demi';
+	src: url('../assets/font/Berlin Sans FB Demi.woff');
+}
+
+@font-face {
+	font-family: 'Impact';
+	src: url('../assets/font/Impact.woff');
+}
+
+@font-face {
+	font-family: 'Verdana';
+	src: url('../assets/font/128_Verdana.woff');
+}
+
+html {
+	font-size: 10px;
+}
+
+.bold {
+	font-weight: 700;
+}
+
+.white {
+	color: white !important;
+}
+
+#menu {
+	position: absolute;
+	z-index: 2;
+	margin-left: 764px;
+	margin-top: 90px;
+	width: 95px;
+	font-size: 8pt;
+}
+
+#langs {
+	position: absolute;
+	z-index: 2;
+	margin-left: 764px;
+	margin-top: 90px;
+	width: 95px;
+	font-size: 8pt;
+}
+
+p {
+	line-height: 12pt;
+}
+p:first-letter {
+	font-weight: bold;
+	font-size: 115%;
+}
+
+.newsSection {
+	.tid_module {
+		color: white;
+		font-size: 14px;
+
+		li {
+			list-style: square;
+		}
+
+		a {
+			color: #ffee92;
+		}
+
+		.tid_safe_story {
+			// background-image : url("/img/design/bloc_news_twinoid.jpg");
+			background-repeat: repeat-y;
+			margin-bottom: 10px;
+			margin-right: 10px;
+			border: 1px solid #ffee92;
+			outline: 1px solid #92471f;
+			padding: 10px;
+
+			.tid_safe_content {
+				.tid_h2 {
+					font-size: 110%;
+					color: #ffee92;
+					text-transform: uppercase;
+				}
+
+				.tid_h3 {
+					color: #ffee92;
+				}
+			}
+		}
+	}
+}
+
+.light {
+	object {
+		display: none;
+	}
+
+	embed {
+		display: none;
+	}
+}
+
+.button {
+	&:first-letter {
+		color: white;
+	}
+
+	& > span:first-letter {
+		color: white;
+	}
+
+	&:hover {
+		color: white;
+		background-image: url('../assets/button/button_hover.webp');
+		background-color: transparent;
+	}
+}
+
+.swf {
+	display: block;
+	font-size: 0pt;
+	line-height: 0pt;
+}
+.ck.ck-editor {
+	position: relative;
+	width: 100%;
+}
+:root {
+	/* Overrides colors editor */
+	.ck.ck-editor {
+		position: relative;
+		width: 100%;
+	}
+	.ck {
+		--ck-color-toolbar-background: #ae6139;
+		--ck-color-base-background: #cb7c49;
+		--ck-color-text: #ffee92;
+	}
+}
+
+.onglets {
+	list-style: none;
+	height: 18px;
+	align-self: center;
+	background-color: #9a4029;
+	background-image: url('../assets/design/tabsBg.webp');
+	background-repeat: no-repeat;
+	border-bottom: 1px solid #ffe7aa;
+	li {
+		float: left;
+		position: relative;
+		margin-right: 5px;
+		&.active {
+			margin-top: 1px;
+			text-shadow: 1px 1px 0px #9a4029;
+			a {
+				background-color: #d69e68;
+				color: white;
+				border-left-color: #ffe7aa;
+				border-top-color: #ffe7aa;
+				border-bottom: 1px solid #d69e68;
+			}
+		}
+		a {
+			color: #fce3bc;
+			text-decoration: none;
+			padding-left: 5px;
+			padding-right: 5px;
+			background-color: #bc683c;
+			border-right: 1px solid black;
+			border-left: 1px solid #d39a65;
+			border-top: 1px solid #d39a65;
+			font-size: 10pt;
+			border-radius: 0px;
+		}
+	}
+}
