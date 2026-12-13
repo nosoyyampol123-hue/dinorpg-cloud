@@ -1,0 +1,444 @@
+import { TournamentRules, validateTeamAgainstRules } from '@drpg/core/models/dojo/tournamentArchetypes';
+import { ElementNames } from '@drpg/core/models/enums/ElementType';
+import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
+import { prisma } from '../prisma.js';
+import { Request } from 'express';
+import { auth, getPlayerDinozInformationForTeam } from '../dao/playerDao.js';
+import { ExpectedError } from '@drpg/core/utils/ExpectedError';
+import translate from '../utils/server/translate.js';
+import { PublicMetada, PublicTournament, TournamentPhase } from '@drpg/core/models/dojo/tournament';
+import { getViewedTournamentFight, viewFight } from '../dao/archiveDao.js';
+import TournamentManager from '../utils/tournamentManager.js';
+import { RaceEnum } from '@drpg/core/models/enums/RaceEnum';
+import weightedRandom from '../utils/fight/weightedRandom.js';
+import { FighterRecap } from '@drpg/core/models/fight/FightResult';
+import { getLatestTournament } from '../dao/tournamentDao.js';
+import { invalidateTournamentCache } from '../utils/tournament.cache.js';
+
+/**
+ * @summary Format the raw parameters of an archetype text (rule, error, sub description) for display:
+ * race ids → race names, element id → element name, skill id → skill name, lists joined with commas.
+ */
+export function formatArchetypeParams(
+	params: Record<string, unknown> | undefined,
+	user?: Parameters<typeof translate>[1]
+) {
+	const raceName = (race: unknown) => translate(`race.${race}`, user);
+	const formatted: Record<string, unknown> = {};
+	for (const [key, value] of Object.entries(params ?? {})) {
+		switch (key) {
+			case 'race':
+				formatted[key] = raceName(value);
+				break;
+			case 'races':
+			case 'forbidden':
+			case 'required':
+				formatted[key] = (value as unknown[]).map(raceName).join(', ');
+				break;
+			case 'element':
+				formatted[key] = translate(`tournament.archetype.element.${ElementNames[value as number]}`, user);
+				break;
+			case 'skill': {
+				const name = skillList[value as Skill]?.name ?? String(value);
+				formatted[key] = translate(`tournament.archetype.skill.${value}`, user, { defaultValue: name });
+				break;
+			}
+			case 'sizes':
+				formatted[key] = (value as unknown[]).join(', ');
+				break;
+			default:
+				formatted[key] = value;
+		}
+	}
+	return formatted;
+}
+
+export async function createTournamentTeam(req: Request) {
+	const authed = await auth(req);
+
+	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
+	if (!tournament || tournament.phase !== TournamentPhase.QUALIFICATION) {
+		throw new ExpectedError(translate('dojo.qualificationOver', authed));
+	}
+
+	const teamIds = req.body.team as number[];
+
+	const latestTournament = await getLatestTournament();
+
+	// This shouldn't happen
+	if (!latestTournament) {
+		throw new Error('No tournament found.');
+	}
+
+	const playerDinoz = await getPlayerDinozInformationForTeam(authed.id);
+
+	// The player must have visited the dojo at least once
+	if (!playerDinoz.Dojo) {
+		throw new ExpectedError(translate('dojo.inexistantDojo', authed));
+	}
+
+	// Check if player already has a registered team
+	if (playerDinoz.Dojo.tournamentTeamId) {
+		throw new ExpectedError(translate('dojo.alreadyRegistered', authed));
+	}
+
+	// Check if player possess all the selected dinoz
+	if (!teamIds.every(id => playerDinoz.dinoz.map(d => d.id).includes(id))) {
+		throw new ExpectedError(translate('dojo.dinozNotPlayer', authed));
+	}
+
+	const playerFilteredDinoz = playerDinoz.dinoz.filter(d => teamIds.includes(d.id));
+
+	// Check filtered dinoz is equal to asked dinoz (duplicated ids)
+	if (playerFilteredDinoz.length !== teamIds.length) {
+		throw new ExpectedError(translate('dojo.wrongDinozQuantity', authed, { qty: latestTournament.teamSize }));
+	}
+
+	// Team size, races, level limit, race minimum and the rules of the tournament archetype
+	const error = validateTeamAgainstRules(playerFilteredDinoz, {
+		teamSize: latestTournament.teamSize,
+		raceMinimum: latestTournament.raceMinimum,
+		teamRace: latestTournament.teamRace.split(',').map(r => parseInt(r)) as RaceEnum[],
+		levelLimit: latestTournament.levelLimit,
+		rules: (latestTournament.rules ?? {}) as TournamentRules
+	});
+	if (error) {
+		throw new ExpectedError(
+			translate(`tournament.archetype.error.${error.key}`, authed, formatArchetypeParams(error.params, authed))
+		);
+	}
+
+	await prisma.tournamentTeam.create({
+		data: {
+			dinoz: {
+				connect: teamIds.map(id => ({ id: id }))
+			},
+			Tournament: {
+				connect: { id: latestTournament.id }
+			},
+			dojo: {
+				connect: { id: playerDinoz.Dojo.id }
+			},
+			dojoId: playerDinoz.Dojo.id,
+			teamCount: teamIds.length
+		},
+		include: {
+			dinoz: true
+		}
+	});
+
+	// Invalidate list of cached teams for this tournament
+	invalidateTournamentCache();
+
+	return;
+}
+
+export async function deleteTournamentTeam(req: Request) {
+	const authed = await auth(req);
+
+	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
+	if (!tournament || tournament.phase !== TournamentPhase.QUALIFICATION) {
+		throw new ExpectedError(translate('dojo.qualificationOver', authed));
+	}
+
+	const myTeam = await prisma.dojo.findUnique({
+		where: {
+			playerId: authed.id
+		},
+		select: {
+			tournamentTeamId: true
+		}
+	});
+
+	if (!myTeam || !myTeam.tournamentTeamId) {
+		throw new ExpectedError('Team inexistant');
+	}
+
+	await prisma.tournamentTeam.delete({
+		where: {
+			id: myTeam.tournamentTeamId
+		}
+	});
+
+	// Invalidate list of cached teams for this tournament
+	invalidateTournamentCache();
+}
+
+export async function getTournamentTeam(req: Request) {
+	const authed = await auth(req);
+
+	const myTeam = await prisma.dojo.findUnique({
+		where: {
+			playerId: authed.id
+		},
+		select: {
+			TournamentTeam: {
+				select: {
+					dinoz: {
+						select: {
+							id: true,
+							name: true,
+							display: true,
+							level: true
+						}
+					}
+				}
+			}
+		}
+	});
+
+	if (!myTeam || !myTeam.TournamentTeam) {
+		return [];
+	}
+
+	return myTeam.TournamentTeam.dinoz;
+}
+
+export async function tournamentInfo(req: Request) {
+	await auth(req);
+	const latestTournament = await getLatestTournament();
+	if (!latestTournament) {
+		throw new ExpectedError('No tournament found');
+	}
+	return {
+		...latestTournament,
+		teamRace: latestTournament.teamRace.split(',').map(d => parseInt(d)),
+		rules: latestTournament.rules as TournamentRules
+	};
+}
+
+export async function getTournamentFightsToShow(
+	fights: Exclude<PublicTournament, 'watched'>[],
+	playerId: string,
+	phase: TournamentPhase,
+	pool: number
+): Promise<PublicTournament[]> {
+	const targetFights = fights.filter(t => t.metadata.phase === phase).filter(t => t.metadata.poolNumber === pool);
+	const watchedFightIds = (
+		await getViewedTournamentFight(
+			playerId,
+			targetFights.map(f => f.id)
+		)
+	).map(f => f.fightArchiveId);
+
+	// Fights against byes will be considered automatically watched
+	const nonWatchedFights = targetFights.filter(
+		f => f.tournamentTeamLeft && f.tournamentTeamRight && !watchedFightIds.includes(f.id)
+	);
+
+	const mostAdvancedStep =
+		nonWatchedFights.length > 0 ? Math.min(...nonWatchedFights.map(f => f.metadata.round)) : null;
+
+	return targetFights
+		.filter(t => {
+			return mostAdvancedStep === null || t.metadata.round <= mostAdvancedStep;
+		})
+		.map(fight => {
+			return {
+				...fight,
+				watched: !nonWatchedFights.map(f => f.id).includes(fight.id)
+			};
+		});
+}
+
+export async function getDojoTournamentFights(req: Request) {
+	const authed = await auth(req);
+	const tournamentId = req.params.id as string;
+	let pool = +req.params.pool;
+	const phase = req.params.phase as TournamentPhase;
+	const fights = await prisma.fightArchive.findMany({
+		where: {
+			tournamentId
+		},
+		select: {
+			id: true,
+			tournamentTeamLeftId: true,
+			tournamentTeamRightId: true,
+			leftPlayer: {
+				select: {
+					id: true,
+					name: true
+				}
+			},
+			rightPlayer: {
+				select: {
+					id: true,
+					name: true
+				}
+			},
+			fighters: true,
+			metadata: true,
+			result: true
+		}
+	});
+	if (phase === TournamentPhase.FINALS) {
+		pool = 5;
+	}
+
+	const transformedFights = fights.map(f => {
+		const fighters = JSON.parse(f.fighters) as FighterRecap[]; // fighters are preserved after player deletion
+		fighters.sort((a, b) => a.id - b.id);
+		return {
+			id: f.id,
+			tournamentTeamLeft: f.tournamentTeamLeftId
+				? {
+						dinoz: fighters.filter(fighter => fighter.type === 'dinoz').filter(fighter => fighter.attacker)[0],
+						player: f.leftPlayer
+					}
+				: null,
+			tournamentTeamRight: f.tournamentTeamRightId
+				? {
+						dinoz: fighters.filter(fighter => fighter.type === 'dinoz').filter(fighter => !fighter.attacker)[0],
+						player: f.rightPlayer
+					}
+				: null,
+			metadata: JSON.parse(<string>f.metadata) as PublicMetada,
+			result: f.result
+		};
+	}) as PublicTournament[];
+
+	return await getTournamentFightsToShow(transformedFights, authed.id, phase, pool);
+}
+
+export async function readAllFightFromPool(req: Request) {
+	const authed = await auth(req);
+	const tournamentId = req.params.id as string;
+	const pool = +req.params.pool;
+	const phase = req.params.phase as TournamentPhase;
+	const fights = await prisma.fightArchive.findMany({
+		where: {
+			tournamentId
+		},
+		select: {
+			id: true,
+			tournamentTeamLeft: {
+				select: {
+					dinoz: {
+						take: 1,
+						select: {
+							id: true,
+							display: true,
+							name: true,
+							player: {
+								select: {
+									id: true,
+									name: true
+								}
+							}
+						}
+					}
+				}
+			},
+			tournamentTeamRight: {
+				select: {
+					dinoz: {
+						take: 1,
+						select: {
+							id: true,
+							display: true,
+							name: true,
+							player: {
+								select: {
+									id: true,
+									name: true
+								}
+							}
+						}
+					}
+				}
+			},
+			metadata: true,
+			result: true
+		}
+	});
+
+	const poolFights = fights
+		.map(f => {
+			return {
+				id: f.id,
+				tournamentTeamLeft: f.tournamentTeamLeft?.dinoz[0],
+				tournamentTeamRight: f.tournamentTeamRight?.dinoz[0],
+				metadata: JSON.parse(<string>f.metadata) as PublicMetada,
+				result: f.result
+			};
+		})
+		.filter(t => t.metadata.phase === phase)
+		.filter(t => t.metadata.poolNumber === pool)
+		.map(f => f.id);
+
+	for (const poolFight of poolFights) {
+		await viewFight(authed.id, poolFight);
+	}
+}
+
+export async function tournamentsHistory(req: Request) {
+	await auth(req);
+	const page = +req.params.page;
+	const [count, history] = await prisma.$transaction([
+		prisma.tournament.count(),
+		prisma.tournament.findMany({
+			take: 10,
+			skip: 10 * (page - 1),
+			orderBy: {
+				date: 'desc'
+			},
+			select: {
+				id: true,
+				date: true,
+				formatName: true
+			}
+		})
+	]);
+	return { count, history };
+}
+
+export async function getNewLevelLimits(races: RaceEnum[]) {
+	const COEF_UNDER25 = 1;
+	const COEF_UNDER30 = 2;
+	const COEF_UNDER35 = 2.5;
+	const COEF_UNDER40 = 3;
+	const COEF_UNDER45 = 3.5;
+	const COEF_UNDER50 = 4;
+	const [under25, under30, under35, under40, under45, under50] = await prisma.$transaction([
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 20, lte: 25 } }]
+			}
+		}),
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 25, lte: 30 } }]
+			}
+		}),
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 30, lte: 35 } }]
+			}
+		}),
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 35, lte: 40 } }]
+			}
+		}),
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 40, lte: 45 } }]
+			}
+		}),
+		prisma.dinoz.count({
+			where: {
+				AND: [{ raceId: { in: races } }, { level: { gte: 45, lte: 50 } }]
+			}
+		})
+	]);
+	const data = [
+		{ levelMax: 25, odds: under25 * COEF_UNDER25 },
+		{ levelMax: 30, odds: under30 * COEF_UNDER30 },
+		{ levelMax: 35, odds: under35 * COEF_UNDER35 },
+		{ levelMax: 40, odds: under40 * COEF_UNDER40 },
+		{ levelMax: 45, odds: under45 * COEF_UNDER45 },
+		{ levelMax: 50, odds: under50 * COEF_UNDER50 }
+	];
+	const m = weightedRandom(data);
+	return m.levelMax;
+}

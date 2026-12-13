@@ -1,0 +1,756 @@
+{
+	"favoriteFightLimit": "Du hast bereits {{max}} Kämpfe in den Favoriten. Du müsstest einen entfernen, um einen weiteren hinzuzufügen.",
+	"favoriteFightNotPvP": "Nur Kämpfe zwischen Spielern können zu den Favoriten hinzugefügt werden.",
+	"clanEvent": {
+		"overlap": "Ein anderes Klanereignis im Gange oder geplant."
+	},
+	"clanChampionship": {
+		"notMonday": "Die Meisterschaft muss an einem Montag beginnen.",
+		"noActive": "Es gibt keine aktive Meisterschaft der Klane.",
+		"registrationsAlreadyOpen": "Die Anmeldungen sind bereits eröffnet.",
+		"notEnoughClans": "Es braucht mindestens zwei angemeldete Klane, um die Partien zu starten.",
+		"startInPast": "Das Startdatum darf nicht in der Vergangenheit liegen.",
+		"noPlaces": "Wähle mindestens einen gültigen Ort aus.",
+		"notInRegistration": "Die Anmeldung zur Meisterschaft ist nicht eröffnet.",
+		"alreadyRegistered": "Dein Klan ist bereits für die Meisterschaft angemeldet.",
+		"notRegistered": "Dein Klan ist für die Meisterschaft nicht angemeldet.",
+		"clanAtWar": "Dein Klan befindet sich noch im Krieg.",
+		"registeredNoDelete": "Dein Klan ist für eine Meisterschaft angemeldet und kann nicht aufgelöst werden.",
+		"rosterLocked": "Dein Klan bestreitet die Meisterschaft: Bis zum Ende der Partien können keine Mitglieder ausgeschlossen werden.",
+		"joinerAlreadyPlayed": "Dieser Spieler hat bereits an einer Partie der laufenden Meisterschaft teilgenommen: Bis zum Ende der Partien kann er keinem angemeldeten Klan beitreten.",
+		"alreadyPlayedNoJoin": "Du hast bereits an einer Partie der laufenden Meisterschaft teilgenommen: Bis zum Ende der Partien kannst du keinem angemeldeten Klan beitreten.",
+		"noLiveMatch": "Es sind keine Partien mit deinem Klan im Gange.",
+		"replayUnavailable": "Diese Partie kann nicht erneut angesehen werden.",
+		"notYourDinoz": "Dieser Dinoz gehört dir nicht.",
+		"wrongPlace": "Dieser Dinoz befindet sich nicht am Austragungsort.",
+		"dinozDead": "Dieser Dinoz ist tot.",
+		"dinozInGroup": "Dieser Dinoz ist Teil einer Gruppe.",
+		"dinozBusy": "Dieser Dinoz ist beschäftigt.",
+		"deadInMatch": "Dieser Dinoz ist während dieser Partie gestorben.",
+		"quotaReached": "Dein Klan hat bereits 100 Dinoz in dieser Partie eingesetzt.",
+		"entryFull": "Es ist kein Platz auf der Ausgangsspalte.",
+		"notOnBoard": "Dieser Dinoz befindet sich nicht auf dem Spielfeld.",
+		"notOnEntryColumn": "Dieser Dinoz befindet sich nicht auf eurer Ausgangsspalte.",
+		"enemyEntryColumn": "Du kannst nicht auf der gegnerischen Ausgangsspalte stehen bleiben.",
+		"targetOnEntryColumn": "Du kannst einen Dinoz auf der Ausgangsspalte nicht angreifen.",
+		"noActionPoints": "Dieser Dinoz hat keine Aktionspunkte mehr.",
+		"outOfBoard": "Außerhalb des Spielfelds.",
+		"obstacle": "Es ist ein Hindernis im Weg.",
+		"cellOccupied": "Auf diesem Feld befindet sich bereits ein Dinoz deines Klans."
+	},
+	"noRight": "Für diese Aktion fehlen dir die entsprechenden Berechtigungen.",
+	"tooManyActiveDinoz": "Du hast bereits zu viele aktive Dinoz.",
+	"maxParticipantInThread": "Du kannst zu der Konversation nicht mehr als 9 Teilnehmer hinzufügen.",
+	"messageEmpty": "Die Nachricht ist leer.",
+	"messageTooLong": "Die Nachricht ist länger als {{max}} Zeichen.",
+	"notEnoughMoney": "Du hast nicht genügend Gold.",
+	"notEnoughNapo": "Du hast nicht genug Napodinos.",
+	"OnlyLettersAndNumbers": "Name ungültig! Er muss aus Buchstaben oder Zahlen bestehen und 3-16 Zeichen lang sein.",
+	"notLeader": "Dieser Dinoz ist nicht der Gruppenführer.",
+	"concentration": "Dein Dinoz konzentriert sich und kann derzeit nichts Anderes tun.",
+	"missingIrma": "Du benötigst Tränke von Madame Irma, um diese Aktion auszuführen.",
+	"dead": "Dein Dinoz ist tot.",
+	"missingStatus": "Einer deiner Dinoz erfüllt nicht die Bedingungen, um diese Aktion auszuführen.",
+	"noMovement": "Der Sumpf ist heute völlig geflutet! Du kannst dich hier nicht fortbewegen. Um aus diesem Morast wieder herauszukommen, wirst du bis morgen warten müssen.",
+	"shovelMine": "Du wirst doch wohl nicht gleich neben dem Schürfer graben?!",
+	"notEnoughIrma": "Du hast nicht genug Tränke von Madame Irma.",
+	"alreadyClaimed": "Du hast diese Belohnung bereits erhalten.",
+	"needToDoAllAction": "Du hast noch Kämpfe übrig.",
+	"noBruteFound": "Es wurde kein Brutalo gefunden.",
+	"noFight": "Heute ist der Sumpf von Nebel umhüllt... Hier wirst du kein Monster zum Kämpfen finden können.",
+	"notEnoughItem": "Du hast nicht genug von diesem Gegenstand.",
+	"backpackFull": "Dieser Dinoz hat nicht genügend freie Ausrüstungsplätze.",
+	"NotCursed": "Dein Dinoz ist nicht verflucht.",
+	"wrongQuantity": "Ungültige Menge.",
+	"notEnoughStorage": "Du hast nicht genug Platz.",
+	"invalidOffer": "Ungültiges Angebot",
+	"bidIsLower": "Dein Gebot ist niedriger als das vorherige.",
+	"notEnoughTickets": "Du hast nicht genug Gutscheine.",
+	"tooShortMessage": "Deine Nachricht ist zu kurz.",
+	"existingNameClan": "Ein Klan mit diesem Namen existiert bereits.",
+	"noDinozAtMarket": "Du hast keinen Dinoz auf dem Markt.",
+	"alreadyOffer": "Du hast bereits ein laufendes Angebot.",
+	"bidsOngoing": "Du hast noch laufende Angebote.",
+	"inClan": "Du gehörst bereits zu einem Klan.",
+	"noClan": "Du gehörst keinem Klan an.",
+	"banPending": "Dein Anliegen zur Sperrung wird bearbeitet.",
+	"AlreadyAtMaxHealth": "Dein Dinoz hat bereits die maximalen Lebenspunkte.",
+	"DinozIsDead": "Dein Dinoz ist tot.",
+	"DinozNotDead": "Dein Dinoz ist nicht tot.",
+	"tooManyMagicItemEquiped": "Dein Dinoz kann keine weiteren magischen Gegenstände ausrüsten.",
+	"maxQuantityInventory": "Dein Inventar ist bereits vollends mit diesem Gegenstand gefüllt.",
+	"cannotClaim": "Du kannst deinen Gewinn derzeit nicht einsammeln.",
+	"tooMuchIngredient": "Du hast eine Zutat, die dabei ist, die Obergrenze zu überschreiten.",
+	"tooMuchItem": "Du hast einen Gegenstand, der dabei ist, die Obergrenze zu überschreiten.",
+	"equipedItems": "Du kannst einen Dinoz mit ausgerüsteten Gegenständen nicht verkaufen.",
+	"offerInProgress": "Du kannst eine Auktion nicht abbrechen, wenn darauf mindestens ein Gebot besteht.",
+	"maxFollowers": "Du hast die Höchstanzahl einer Gruppe erreicht.",
+	"knownSphereSkill": "Dein Dinoz hat bereits alle Sphärenfähigkeiten dieses Elements erlernt.",
+	"playerNotFound": "Spieler {{id}} nicht gefunden.",
+	"archivedPlayerNotFound": "Das Archiv von Spieler „{{id}}“ wurde nicht gefunden.",
+	"dinozNotFound": "Dinoz {{id}} nicht gefunden.",
+	"dinozCannotLvlUp": "Der Dinoz kann keine Stufe aufsteigen, da er beim IDT angemeldet ist.",
+	"reincarnationNotPossible": "Die Reinkarnation von Dinoz ist nur auf Stufe 40 möglich.",
+	"reincarnationWithEquippedItems": "Du kannst deinen Dinoz nicht mit ausgerüsteten Gegenständen reinkarnieren.",
+	"clanWar": {
+		"noCastle": "Dein Klan hat keine Burg errichtet.",
+		"noCastleOpponent": "Es ist keine gegnerische Burg errichtet worden.",
+		"defenderAlreadyUnderAttack": "Dieser Klan wird bereits von ausreichend Gegnern angegriffen.",
+		"defenderActiveMax": "Dein Klan hat die Höchstanzahl an Verteidiger-Dinoz erreicht.",
+		"notWar": "Dieser Angriff ist nicht mehr möglich.",
+		"notEnoughIngredients": "Diese Kriegserklärung würde {{cost}} :gold: kosten, was von der Schatzkammer deines Klans nicht gedeckt ist.",
+		"castleDestroyed": "Die Burg ist bereits zerstört.",
+		"castleFullLife": "Eure Burg hat bereits die Höchstanzahl an :hpcastle:.",
+		"repairStackFull": "Es können keine weiteren Reparatur-Dinoz zugewiesen werden.",
+		"notEnoughIngredientsForRepair": "Der Klanschatzkammer mangelt es an Zutaten für diese Reparatur.",
+		"alreadyInDefense": "Dein Dinoz ist bereits Teil der Burgverteidigung.",
+		"sameClan": "Du kannst dem eigenen Klan keinen Krieg erklären.",
+		"castleAlreadyBuilt": "Die Burg deines Klans ist bereits errichtet.",
+		"notInDefense": "Dieser Dinoz ist nicht Teil der Burgverteidigung.",
+		"outdatedDefense": "Verteidigung veraltet"
+	},
+	"error": {
+		"notYourDinoz": "Dieser Dinoz gehört dir nicht.",
+		"noDinozAtCemetary": "Keiner deiner Dinoz ist auf dem Friedhof.",
+		"dinozWrongLocation": "Dein Dinoz kann diese Aktion an diesem Ort nicht durchführen.",
+		"dinozInventoryNotEmpty": "Dein Dinoz muss seine Ausrüstung ablegen.",
+		"dinozNotAvailable": "Dein Dinoz steht für diese Aktion nicht zur Verfügung.",
+		"teamNotAvailable": "Einer oder mehrere Gruppenmitglieder sind nicht in der Lage, diese Aktion auszuführen.",
+		"notEnoughTickets": "Du hast nicht genügend Gutscheine, um diese Aktion auszuführen.",
+		"noShopAccess": "Du erfüllst nicht die Bedingungen, um dieses Geschäft aufzusuchen.",
+		"tooManyItems": "Du hast zu viele Gegenstände, um diesen Vorgang durchzuführen.",
+		"notInYourClan": "Ihr gehört nicht zum selben Klan."
+	},
+	"fb": {
+		"error": {
+			"tooYoungAccount": "Dein Konto ist dafür zu frisch.",
+			"noTournamentOngoing": "Es ist kein Turnier im Gange.",
+			"notEnoughPoints": "Du hast nicht genügend Punkte, um an diesem Turnier teilzunehmen.",
+			"alreadyCreatedDinoz": "Du hast heute bereits einen Dinoz erstellt.",
+			"maxDinozReached": "Die Höchstanzahl an Dinoz für dieses Turnier ist erreicht."
+		},
+		"name": {
+			"prefix": {
+				"anne": "Ana",
+				"alt": "Alta",
+				"bor": "Boro",
+				"bel": "Bela",
+				"cri": "Kri",
+				"casse": "Käsa",
+				"com": "Komo",
+				"dur": "Düra",
+				"das": "Da",
+				"de": "De",
+				"eta": "Eta",
+				"ex": "Exo",
+				"fou": "Duma",
+				"gro": "Gro",
+				"gla": "Gläta",
+				"henri": "Henri",
+				"ippo": "Über",
+				"iva": "Iva",
+				"jul": "Ju",
+				"kra": "Kra",
+				"krol": "Köle",
+				"le": "Le",
+				"ludo": "Ludo",
+				"mou": "Puschel",
+				"mol": "Mölle",
+				"nico": "Niko",
+				"nul": "Nada",
+				"pti": "Mini",
+				"pol": "Pol",
+				"pa": "Pa",
+				"qua": "Qua",
+				"ra": "Ra",
+				"rou": "Ruh",
+				"super": "Super",
+				"sal": "Sali",
+				"truc": "Trick",
+				"top": "Top",
+				"ulti": "Ulti",
+				"von": "Von",
+				"va": "Los",
+				"yaka": "Yaka",
+				"genti": "Genti"
+			},
+			"middle": {
+				"lap": "lap",
+				"lim": "lim",
+				"lut": "lut",
+				"les": "let",
+				"lop": "lop",
+				"dat": "dat",
+				"dig": "dick",
+				"dup": "dup",
+				"des": "von",
+				"don": "fieber",
+				"mak": "mak",
+				"min": "min",
+				"mug": "muckl",
+				"mel": "mel",
+				"moul": "mull",
+				"tap": "tap",
+				"tig": "tik",
+				"tut": "tut",
+				"tes": "tes",
+				"ton": "ton"
+			},
+			"suffix": {
+				"or": "or",
+				"ere": "er",
+				"us": "us",
+				"os": "os",
+				"ox": "ox",
+				"ee": "en",
+				"ule": "ul",
+				"isse": "ist",
+				"sa": "as",
+				"on": "on",
+				"ar": "ar",
+				"asse": "atze",
+				"ieux": "itsch",
+				"ourg": "agon",
+				"aise": "esel"
+			},
+			"title": {
+				"leGrand": "der großartige",
+				"leMagnifique": "der majestätische",
+				"lArme Ultime": "der bis an die Zähne bewaffnete",
+				"leTueur": "der mörderische",
+				"lExterminateur": "der vernichtende",
+				"leGentil": "der sanfte",
+				"leTimide": "der schüchterne",
+				"leCatcheur": "der ringende",
+				"lEternel": "der ewige",
+				"lePuissant": "der mächtige",
+				"leBoss": "der herumkommandierende",
+				"leDeratiseur": "der Ratten tötende",
+				"leFaible": "der schwächliche",
+				"lePeureux": "der ängstliche",
+				"elToreador": "der mit Stieren fechtende",
+				"theKiller": "der meuchelnde",
+				"leGeant": "der riesige",
+				"leGladiateur": "der erfahrene",
+				"leConquerant": "der erobernde",
+				"lePretentieux": "der prätentiöse",
+				"leDompteur": "der ungezähmte",
+				"leLaureat": "der preisgekrönte",
+				"leSuperbe": "der unglaubliche",
+				"leFier": "der stolze",
+				"leCharmeur": "der charmante",
+				"leBrillant": "der strahlende",
+				"leSorcier": "der bezaubernde",
+				"leProdigieux": "der talentierte",
+				"leBienveillant": "der wohlwollende"
+			},
+			"quality": {
+				"du75": "Wessi",
+				"du33": "Ossi",
+				"deDinoville": "Bewohner von Dinoville",
+				"enchante": "Herzensbrecher",
+				"magique": "Magier",
+				"rouge": "Rotschopf",
+				"noir": "Nachtschatten",
+				"surdoue": "Wunderknabe",
+				"indigent": "Bettler",
+				"surpuissant": "Überwältiger",
+				"destructeur": "Zerstörer",
+				"apocalyptique": "Unheilbringer",
+				"2000": "Dr. 2000",
+				"3000": "Prof. 3000",
+				"poilu": "Wollknäuel",
+				"acere": "Henker",
+				"enAcier": "Dinoz aus Stahl",
+				"enOr": "Dinoz aus Gold",
+				"enCarton": "Dinoz aus Pappe",
+				"vualaTele": "Promi",
+				"fantastique": "Mythos",
+				"insignifiant": "Einfaltspinsel",
+				"inutile": "Nichtsnutz",
+				"idiot": "Vollpfosten",
+				"perime": "alte Sack",
+				"invisible": "Niemand"
+			}
+		}
+	},
+	"dojo": {
+		"qualif": {
+			"notEnoughRaces": "Deine Qualifikationsmannschaft muss mindestens {{qty}} verschiedene Rassen umfassen.",
+			"tooManyOfRace": "Deine Qualifikationsmannschaft darf höchstens {{max}} Dinoz derselben Rasse umfassen."
+		},
+		"inexistantDojo": "Das ausgewählte Dojo existiert nicht",
+		"dinozNotPlayer": "Ein Dinoz gehört nicht zum Spieler.",
+		"alreadyFighted": "Dieser Dinoz hat bereits gekämpft.",
+		"wrongDinozInTeam": "Deine Mannschaft muss aus 5-10 Dinoz bestehen",
+		"wrongDinozQuantity": "Deine Mannschaft muss aus genau {{qty}} Dinoz bestehen.",
+		"notEnoughDiversity": "Deine Mannschaft muss aus {{qty}} unterschiedlichen Rassen bestehen.",
+		"notEnoughGold": "Du hast nicht genügend Gold, um diesen Kampf zu starten",
+		"archiveNotFound": "Archiv nicht gefunden",
+		"inexistantOpponent": "Gegner nicht gefunden",
+		"notFightedOpponent": "Dieser Gegner wurde bereits bezwungen",
+		"qualificationOver": "Die Qualifikationsphase ist vorbei.",
+		"dailySeriesOver": "Du hast alle heutigen Wellen abgeschlossen: Die Mannschaft kann vor morgen nicht mehr geändert werden.",
+		"teamAlreadyChanged": "Du hast deine heutige Mannschaft bereits festgelegt: Sie kann vor morgen nicht mehr geändert werden.",
+		"dinozTooLowLevel": "Ein Dinoz hat nicht die erforderliche Mindeststufe (mindestens 10).",
+		"dinozTooHighLevel": "Ein Dinoz überschreitet die zugelassene Höchststufe.",
+		"wrongRace": "Eine Rasse innerhalb deiner Mannschaft ist zu diesem Turnier nicht zugelassen.",
+		"alreadyRegistered": "Du hast für dieses Turnier bereits eine angemeldete Mannschaft.",
+		"teamSize": "Mannschaften bestehen aus {{nb}} Mitgliedern mindestens {{races}} verschiedener Rassen.",
+		"teamSize_singleRace": "Die Mannschaften bestehen aus {{nb}} Mitgliedern.",
+		"raceLimit": "Die für die Teilnahme gestatteten Rassen sind:{{races}}.",
+		"levelLimit": "Die Höchststufe ist auf {{level}} begrenzt",
+		"poison": "Vergiftung ist eingeschaltet",
+		"nopoison": "Vergiftung ist ausgeschaltet",
+		"goldReward": "{{value}} Goldstücke :gold:",
+		"itemReward": "{{quantity}} {{item}} :item_{{itemId}}:",
+		"qualificationMilestone": "**{{points}} Punkte**: {{rewards}}.",
+		"newsTitle": "Neues Inter-Dojo Turnier",
+		"newsCorpus": "# Turnier Nummer {{number}}\n## Archetyp: „{{type}}“\n{{description}}\nDie Qualifikationsphasen dauern bis zum {{endQualif}} an. Die Regeln zum Erstellen von Mannschaften lauten wie folgt:\n- {{rule1}}\n- {{rule2}}\n- {{rule3}}\n- {{rule4}}{{subRules}}\n{{voteResult}}## Belohnungen\nEs gibt folgende Belohnungen:\n- Für den Erstplatzierten ein seltenes Toufufu-Ei, eine legendäre Geschenkbox und 12% des Preisgeldes.\n- Für den zweiten, dritten und vierten Platz jeweils ein Toufufu-Ei, eine epische Geschenkbox sowie entsprechend 10%, 8% oder 6% des Preisgeldes.\n- Die Plätze 5-8 erhalten jeweils eine seltene Geschenkbox und 4% des Preisgeldes.\n- Die Plätze 9-16 jeweils eine seltene Geschenkbox und 2% des Preisgeldes.\n- Diejenigen, die nur einen Sieg errungen haben, jeweils 1% des Preisgeldes.\n- Alle anderen, die sich für die Gruppenphasen qualifiziert haben, erhalten jeweils 0,5% des Preisgeldes.\n# Qualifikationsbelohnungen\nDenkt daran, dass am Ende der Qualifikationsrunden diejenigen, die bestimmte Punktemeilensteine erreicht haben, Belohnungen erhalten werden! Diese sind beim Erreichen jedes weiteren Punktemeilensteins kumulativ.\n{{qualificationRewards}}\n\nWir wünschen allen ein gutes Turnier!"
+	},
+	"race": {
+		"1": "Möffe",
+		"2": "Dämonen-Möffe",
+		"3": "Färkel",
+		"4": "Dämonen-Färkel",
+		"5": "Winks",
+		"6": "Dämonen-Winks",
+		"7": "Segelohr",
+		"8": "Dämonen-Segelohr",
+		"9": "Kastivor",
+		"10": "Rocky",
+		"11": "Ptero",
+		"12": "Wolko",
+		"13": "Sirän",
+		"14": "Hippoklamp",
+		"15": "Gorillo",
+		"16": "Dämonen-Gorillo",
+		"17": "Wanwan",
+		"18": "Dämonen-Wanwan",
+		"19": "Santas",
+		"20": "Feross",
+		"21": "Kabuki",
+		"22": "Dämonen-Kabuki",
+		"23": "Mahamuti",
+		"24": "Wespel",
+		"25": "Tofufu",
+		"26": "Quetzu",
+		"27": "Smog",
+		"28": "Triceragon"
+	},
+	"position": {
+		"1": "Erster",
+		"2": "Zweiter",
+		"3": "Dritter",
+		"4": "Vierter",
+		"5": "Fünfter"
+	},
+	"item": {
+		"name": {
+			"void_sphere": "Leerensphäre | Leerensphären",
+			"souffet_egg": "Wespel-Ei | Wespel-Eier",
+			"toufufu_baby": "Tofufu-Junges | Tofufu-Jungen",
+			"toufufu_baby_rare": "Seltenes Tofufu-Junges | Seltene Tofufu-Jungen",
+			"golden_napodino": "Gold-Napodino | Gold-Napodinos",
+			"box_epic": "Epische Geschenkbox | Epische Geschenkboxen",
+			"box_legendary": "Legendäre Geschenkbox | Legendäre Geschenkboxen",
+			"feross_egg_christmas": "Weihnachtliches Feross-Ei",
+			"smog_egg_christmas_green": "Smog-Ei der Grünen Weihnacht",
+			"smog_egg_christmas_blue": "Smog-Ei der Blauen Weihnacht",
+			"triceragnon_baby_rare": "Seltenes Triceragon-Junges",
+			"triceragnon_baby": "Triceragon-Junges",
+			"christmas_egg": "Weihnachtliches Ei",
+			"treasure_coupon": "Schatzbrief | Schatzbriefe",
+			"mahamuti_egg": "Mahamuti-Ei",
+			"mahamuti_egg_rare": "Seltenes Mahamuti-Ei",
+			"santaz_egg_rare": "Seltenes Santas-Ei"
+		}
+	},
+	"reward": {
+		"perle": "Perle aus dem Brunnen",
+		"pteroz": "Trophäe der Pteros",
+		"hippo": "Trophäe der Hippoklampen",
+		"rocky": "Trophäe der Rockys",
+		"quetzu": "Trophäe der Quetzus",
+		"labowi": "Trophäe der Smogs",
+		"tour": "Tour de Dinoland",
+		"vener": "Auge des Ehrwürdigen",
+		"taurus": "Taurus, der Majestätische",
+		"belius": "Belius, der Erhabene",
+		"scorp": "Skorpus, der Gepanzerte",
+		"msg": "Offizielle Briefmarken",
+		"magnet": "Negativer Magnetitsplitter",
+		"plume": "Sternenfeder",
+		"kaura": "Kabuki-Aura",
+		"demon": "Dämonische Schriftrolle",
+		"pmi": "Illustriertes Missionsbüchlein",
+		"pda": "Platte aus einer Diamantit-Ader",
+		"dico1": "Wörterbuch",
+		"dicarb": "Arboreanisches Wörterbuch",
+		"caush": "Mandragor-Puppe",
+		"fmedal": "3-Augen-Medaillon",
+		"pac": "Schriftrolle der Gesammelten Fähigkeiten"
+	},
+	"tournament": {
+		"uncommon": "ungewöhnliche Rassen",
+		"common": "gewöhnliche Rassen",
+		"fire": "auf Feuer basierende Rassen",
+		"water": "auf Wasser basierende Rassen",
+		"wood": "auf Holz basierende Rassen",
+		"air": "auf Luft basierende Rassen",
+		"lightning": "auf Blitz basierende Rassen",
+		"ffa": "alle Rassen",
+		"bipede": "alle zweibeinigen Rassen",
+		"quadrupede": "alle vierbeinigen Rassen",
+		"flying": "alle fliegenden oder kriechenden Rassen",
+		"anti_poison": "alle Rassen ohne Giftaffinität",
+		"hippo": "ausschließlich Hippoklampen",
+		"demons": "nur Dämonen",
+		"vote": {
+			"newsTitle": "Inter-Dojo-Turnier {{number}}: Stimmt über das Format ab!",
+			"newsCorpus": "# Abstimmung für Turnier {{number}}\nDie Qualifikationen sind vorbei! Wählt das Format des nächsten Turniers aus den folgenden Vorschlägen:\n\n{{candidates}}\n\nDie Abstimmung läuft bis zum {{endDate}}. Das Format wird bei der Erstellung des Turniers ausgelost: Jeder Vorschlag hat so viele Chancen wie seine Stimmenzahl plus eins.\nDie Levelgrenze, das Gift sowie die Mannschaftsgröße und die Anzahl der Rassen (wenn das Format sie nicht vorgibt) werden bei der Erstellung des Turniers ausgelost.",
+			"teamSize": "Die Mannschaften bestehen aus {{nb}} Mitgliedern.",
+			"teamSizes": "Die Mannschaften bestehen aus {{sizes}} Mitgliedern.",
+			"raceMinimum": "Mindestens {{races}} verschiedene Rassen pro Mannschaft.",
+			"result": "## Ergebnis der Abstimmung\n{{results}}",
+			"resultLine": "{{name}}: {{votes}} Stimme(n)"
+		},
+		"archetype": {
+			"meta": {
+				"races": {
+					"name": "Rassen",
+					"description": "Wer teilnehmen darf: Nur bestimmte Rassen oder bestimmte Dinoz sind erlaubt."
+				},
+				"restrictive": {
+					"name": "Einschränkend",
+					"description": "Alle Rassen, aber eine Einschränkung beim Aufbau der Dinoz: Elemente, Fähigkeiten oder Stufen."
+				},
+				"ffa": {
+					"name": "Jeder gegen jeden",
+					"description": "Alle Rassen, keine Einschränkung bei Rassen oder Aufbau: Nur die Teamgröße ändert sich."
+				},
+				"echo": {
+					"name": "Echo",
+					"description": "Regeln, die aus den vorherigen Turnieren berechnet werden, um eingefahrene Metas aufzubrechen und die Rassen rotieren zu lassen."
+				}
+			},
+			"sub": {
+				"monorace": {
+					"name": "Einzelrasse",
+					"description": "Nur die Rasse {{races}} ist erlaubt."
+				},
+				"clan": {
+					"name": "Clan",
+					"description": "Das ganze Team muss derselben Rasse angehören, nach Wahl."
+				},
+				"duo_race": {
+					"name": "Rassen-Duo",
+					"description": "Nur die Rassen {{races}} sind erlaubt, mit mindestens einem Dinoz jeder Rasse."
+				},
+				"trio_race": {
+					"name": "Rassen-Trio",
+					"description": "Nur die Rassen {{races}} sind erlaubt, mit mindestens einem Dinoz jeder Rasse."
+				},
+				"binomes": {
+					"name": "Paare",
+					"description": "Das Team besteht aus Paaren von Dinoz derselben Rasse (4 oder 6 Dinoz)."
+				},
+				"common": {
+					"name": "Häufige Rassen",
+					"description": "Nur die häufigen Rassen sind erlaubt: {{races}}."
+				},
+				"uncommon": {
+					"name": "Seltene Rassen",
+					"description": "Nur die seltenen Rassen sind erlaubt: {{races}}."
+				},
+				"flying": {
+					"name": "Flieger",
+					"description": "Nur die fliegenden Rassen sind erlaubt: {{races}}."
+				},
+				"terrestrial": {
+					"name": "Landbewohner",
+					"description": "Nur die Landrassen sind erlaubt: {{races}}."
+				},
+				"bipede": {
+					"name": "Zweibeiner",
+					"description": "Nur die zweibeinigen Rassen sind erlaubt: {{races}}."
+				},
+				"quadrupede": {
+					"name": "Vierbeiner",
+					"description": "Nur die vierbeinigen Rassen sind erlaubt: {{races}}."
+				},
+				"element_native": {
+					"name": "Elementare Ureinwohner",
+					"description": "Nur die ursprünglichen Rassen des Elements {{element}} sind erlaubt: {{races}}."
+				},
+				"demons": {
+					"name": "Dämonen",
+					"description": "Nur Dämonen-Dinoz sind erlaubt."
+				},
+				"no_demon": {
+					"name": "Ohne Dämon",
+					"description": "Dämonen-Dinoz sind verboten."
+				},
+				"demon_captain": {
+					"name": "Dämonenkapitän",
+					"description": "Das Team muss genau einen Dämonen-Dinoz haben."
+				},
+				"follow_the_demon": {
+					"name": "Folge dem Dämon",
+					"description": "Ein Dämonen-Kapitän führt das Team an: genau ein Dämonen-Dinoz, alle anderen von seiner Rasse und keine Dämonen."
+				},
+				"element_min": {
+					"name": "Mindestelement",
+					"description": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege in {{element}} haben."
+				},
+				"element_dominant": {
+					"name": "Dominantes Element",
+					"description": "Das am meisten gesteigerte Element jedes Dinoz muss {{element}} sein."
+				},
+				"elemental_purity": {
+					"name": "Elementare Reinheit",
+					"description": "Alle Dinoz müssen dasselbe dominante Element haben, nach Wahl."
+				},
+				"rainbow": {
+					"name": "Regenbogen",
+					"description": "Jeder Dinoz muss ein anderes dominantes Element haben (3 bis 5 Dinoz)."
+				},
+				"specialists": {
+					"name": "Spezialisten",
+					"description": "Jeder Dinoz muss mindestens {{pct}} % seiner Stufenaufstiege in einem einzigen Element haben."
+				},
+				"balanced": {
+					"name": "Ausgewogen",
+					"description": "Kein Dinoz darf mehr als {{pct}} % seiner Stufenaufstiege im selben Element haben."
+				},
+				"skill_required": {
+					"name": "Pflichtfähigkeit",
+					"description": "Jeder Dinoz muss die Fähigkeit {{skill}} besitzen."
+				},
+				"skill_forbidden": {
+					"name": "Verbotene Fähigkeit",
+					"description": "Die Fähigkeit {{skill}} ist verboten."
+				},
+				"summoners": {
+					"name": "Beschwörer",
+					"description": "Jeder Dinoz muss mindestens eine Beschwörung besitzen."
+				},
+				"no_summon": {
+					"name": "Ohne Beschwörung",
+					"description": "Beschwörungen sind verboten."
+				},
+				"ether_adepts": {
+					"name": "Äther-Adepten",
+					"description": "Jeder Dinoz muss mindestens {{min}} Fähigkeiten des Äther-Baums besitzen."
+				},
+				"purists": {
+					"name": "Puristen",
+					"description": "Keine Fähigkeit des Äther-Baums und keine Sphärenfähigkeit ist erlaubt."
+				},
+				"full_diversity": {
+					"name": "Volle Vielfalt",
+					"description": "Alle Dinoz des Teams müssen verschiedenen Rassen angehören."
+				},
+				"level_budget": {
+					"name": "Stufenbudget",
+					"description": "Die Summe der Stufen des Teams darf {{pct}} % der Höchststufe mal der Teamgröße nicht überschreiten."
+				},
+				"promotion": {
+					"name": "Jahrgang",
+					"description": "Der Stufenunterschied zwischen dem höchsten und dem niedrigsten Dinoz des Teams darf {{max}} nicht überschreiten."
+				},
+				"ffa_solo": {
+					"name": "Solo",
+					"description": "Alle Rassen, ein einziger Dinoz pro Team."
+				},
+				"ffa_duo": {
+					"name": "Duo",
+					"description": "Alle Rassen, Teams aus 2 Dinoz."
+				},
+				"ffa_trio": {
+					"name": "Trio",
+					"description": "Alle Rassen, Teams aus 3 Dinoz."
+				},
+				"ffa_squad": {
+					"name": "Trupp",
+					"description": "Alle Rassen, Teams aus 5 Dinoz."
+				},
+				"ffa_legion": {
+					"name": "Legion",
+					"description": "Alle Rassen, Teams aus 6 Dinoz."
+				},
+				"ffa_open": {
+					"name": "Offen",
+					"description": "Alle Rassen, keine Einschränkung: Die Teamgröße wird ausgelost."
+				},
+				"anti_meta": {
+					"name": "Anti-Meta",
+					"description": "Die Rassen, die bei den Qualifizierten des letzten Turniers am häufigsten waren, sind verboten: {{forbidden}}."
+				},
+				"outsiders": {
+					"name": "Außenseiter",
+					"description": "Nur die in den letzten 3 Turnieren am seltensten angemeldeten Rassen sind erlaubt: {{races}}."
+				},
+				"vedettes": {
+					"name": "Stars",
+					"description": "Nur die Rassen des Tages der vorherigen Qualifikation sind erlaubt: {{races}}."
+				},
+				"champion_ban": {
+					"name": "Champions gesperrt",
+					"description": "Die Rassen des Siegerteams des letzten Turniers sind verboten: {{forbidden}}."
+				},
+				"heritage": {
+					"name": "Vermächtnis",
+					"description": "Das Team muss mindestens einen Dinoz einer Rasse des Siegerteams des letzten Turniers haben: {{required}}."
+				},
+				"skill_echo": {
+					"name": "Fähigkeitsecho",
+					"description": "Die bei den Finalisten des letzten Turniers am weitesten verbreitete Fähigkeit ist verboten: {{skill}}."
+				}
+			},
+			"rule": {
+				"forbiddenRaces": "Verbotene Rassen: {{races}}.",
+				"demon_only": "Nur Dämonen-Dinoz.",
+				"demon_none": "Keine Dämonen-Dinoz.",
+				"demon_exactlyOne": "Genau ein Dämonen-Dinoz.",
+				"sameRace": "Das ganze Team gehört derselben Rasse an.",
+				"pairs": "Team aus Paaren derselben Rasse.",
+				"distinctRaces": "Alle Dinoz gehören verschiedenen Rassen an.",
+				"requireOneOf": "Mindestens ein Dinoz der Rasse {{races}}.",
+				"elementMin": "Mindestens {{min}} Stufenaufstiege in {{element}} pro Dinoz.",
+				"elementDominant": "Dominantes Element jedes Dinoz: {{element}}.",
+				"elementPurity": "Alle Dinoz haben dasselbe dominante Element.",
+				"rainbow": "Jeder Dinoz hat ein anderes dominantes Element.",
+				"specialistPct": "Mindestens {{value}} % der Stufenaufstiege in einem einzigen Element.",
+				"balancedPct": "Höchstens {{value}} % der Stufenaufstiege im selben Element.",
+				"skillRequired": "Pflichtfähigkeit: {{skill}}.",
+				"skillForbidden": "Verbotene Fähigkeit: {{skill}}.",
+				"summon_required": "Mindestens eine Beschwörung pro Dinoz.",
+				"summon_none": "Keine Beschwörung.",
+				"purist": "Keine Äther- oder Sphärenfähigkeit.",
+				"etherMin": "Mindestens {{value}} Äther-Fähigkeiten pro Dinoz.",
+				"levelBudgetPct": "Summe der Stufen höchstens {{value}} % der Höchststufe × Teamgröße.",
+				"levelSpread": "Stufenunterschied von höchstens {{value}} im Team."
+			},
+			"error": {
+				"teamSize": "Dein Team muss aus genau {{qty}} Dinoz bestehen.",
+				"wrongRace": "Die Rasse {{race}} ist in diesem Turnier nicht erlaubt.",
+				"levelTooHigh": "Ein Dinoz überschreitet die erlaubte Höchststufe ({{max}}).",
+				"notEnoughRaces": "Dein Team muss aus mindestens {{qty}} verschiedenen Rassen bestehen.",
+				"forbiddenRace": "Die Rasse {{race}} ist in diesem Turnier verboten.",
+				"demonOnly": "Nur Dämonen-Dinoz sind erlaubt.",
+				"demonNone": "Dämonen-Dinoz sind verboten.",
+				"demonExactlyOne": "Dein Team muss genau einen Dämonen-Dinoz haben.",
+				"sameRace": "Alle Dinoz deines Teams müssen derselben Rasse angehören.",
+				"pairs": "Dein Team muss aus Paaren von Dinoz derselben Rasse bestehen.",
+				"distinctRaces": "Alle Dinoz deines Teams müssen verschiedenen Rassen angehören.",
+				"requireOneOf": "Dein Team muss mindestens einen Dinoz einer dieser Rassen haben: {{races}}.",
+				"elementMin": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege in {{element}} haben.",
+				"elementDominant": "Das am meisten gesteigerte Element jedes Dinoz muss {{element}} sein.",
+				"elementPurity": "Alle Dinoz deines Teams müssen dasselbe dominante Element haben.",
+				"rainbow": "Jeder Dinoz deines Teams muss ein anderes dominantes Element haben.",
+				"specialist": "Jeder Dinoz muss mindestens {{pct}} % seiner Stufenaufstiege in einem einzigen Element haben.",
+				"balanced": "Kein Dinoz darf mehr als {{pct}} % seiner Stufenaufstiege im selben Element haben.",
+				"skillRequired": "Jeder Dinoz muss die Fähigkeit {{skill}} besitzen.",
+				"skillForbidden": "Die Fähigkeit {{skill}} ist in diesem Turnier verboten.",
+				"summonRequired": "Jeder Dinoz muss mindestens eine Beschwörung besitzen.",
+				"summonNone": "Beschwörungen sind in diesem Turnier verboten.",
+				"purist": "Fähigkeiten des Äther-Baums und Sphärenfähigkeiten sind in diesem Turnier verboten.",
+				"etherMin": "Jeder Dinoz muss mindestens {{min}} Fähigkeiten des Äther-Baums besitzen.",
+				"levelBudget": "Die Summe der Stufen deines Teams ({{sum}}) überschreitet das erlaubte Maximum ({{max}}).",
+				"levelSpread": "Der Stufenunterschied zwischen deinen Dinoz darf {{max}} nicht überschreiten."
+			},
+			"element": {
+				"fire": "Feuer",
+				"wood": "Holz",
+				"water": "Wasser",
+				"lightning": "Blitz",
+				"air": "Luft"
+			},
+			"skill": {
+				"11101": "Brennende Klauen",
+				"11102": "Zorn",
+				"11103": "Stärke",
+				"21101": "Panzerung",
+				"21102": "Wildheit",
+				"21103": "Ausdauer",
+				"31101": "Wasserkanone",
+				"31102": "Wahrnehmung",
+				"31103": "Mutation",
+				"41101": "Intelligenz",
+				"41102": "Fokus",
+				"41103": "Schnelligkeit",
+				"51101": "Agilität",
+				"51102": "Strategie",
+				"51103": "Mistral",
+				"11403": "Fackel",
+				"11404": "Selbstbeherrschung",
+				"21301": "Primärzustand",
+				"21309": "Magieresistenz",
+				"21401": "Gorillo-Geist",
+				"31302": "Versteinerung",
+				"31309": "Sumo",
+				"31311": "Wässriger Klon",
+				"41201": "Konzentration",
+				"41305": "Adrenalin",
+				"41309": "Hinterhalt",
+				"51305": "Spezialist",
+				"51311": "Lebhafter Wind"
+			}
+		}
+	},
+	"announce": {
+		"dinoz": "$t(position.{{position}}) **$t(race.{{race}})** die Stufe {{level}} erreicht hat!",
+		"epic": "Glückwunsch an {{player}}, der als $t(position.{{position}}) Spieler die Belohnung „$t(reward.{{reward}})“ erhalten hat!"
+	},
+	"dungeon": {
+		"wrongPlace": "Dein Dinoz ist nicht am Eingang zum Verlies.",
+		"wrongTeam": "In diesem Verlies befindet sich bereits eine andere Gruppe.",
+		"noRun": "Du hast dieses Verlies noch nie besucht.",
+		"notAtExit": "An dieser Stelle kannst du das Verlies nicht verlassen!",
+		"notHealing": "Du kannst diesen Gegenstand nur in einem Heilungsbereich verwenden.",
+		"notFound": "Dieses Verlies existiert nicht."
+	},
+	"UnavailableReason": {
+		"frozen": "Dein Dinoz ist eingefroren.",
+		"unfreezing": "Dein Dinoz ist dabei, aufgetaut zu werden.",
+		"defending": "Dein Dinoz verteidigt eure Klanburg.",
+		"restingAttack": "Dein Dinoz erholt sich gerade von dem Kampf.",
+		"clanChampionship": "Dein Dinoz befindet sich auf dem Spielfeld der Meisterschaft der Klane (nur Heilung).",
+		"sacrificed": "Dein Dinoz wurde geopfert.",
+		"unsacrificing": "Dein Dinoz ist dabei, wiederbelebt zu werden.",
+		"selling": "Dein Dinoz wird verkauft.",
+		"superdom": "Dein Dinoz ist am SuperDom.",
+		"resting": "Dein Dinoz ruht sich aus.",
+		"dungeon": "Dein Dinoz erkundet ein Verlies."
+	},
+	"fb_tournament": {
+		"noOpponent": "Es gibt derzeit keine Gegner mehr, gegen die du kämpfen könntest."
+	},
+	"ongoingDojoTournament": "Du nimmst an einem laufenden Turnier teil",
+	"eventClosure": {
+		"newsTitle": "Ende des {{event}} {{season}}",
+		"name": {
+			"CHRISTMAS": "Weihnachtsevents",
+			"VALENTINE": "Valentinstag-Events"
+		},
+		"newsCorpus": "# Endgültige Clan-Rangliste\n{{ranking}}\n\n# Belohnungen\nDie Belohnungen wurden automatisch in eure Inventare gelegt.\n## Clan-Belohnungen\nJedes Mitglied des Clans zum Zeitpunkt des Abschlusses erhält:\n{{rankRewards}}{{participation}}\n## Persönliche Belohnungen\nJe nach deinen persönlichen Punkten, mit oder ohne Clan, zusätzlich zu den Clan-Belohnungen:\n{{individualRewards}}\n\nDanke an alle für eure Teilnahme!",
+		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} Punkte",
+		"noRanking": "Kein Clan hat Punkte erzielt.",
+		"rankSingle": "- Clan auf Platz #{{rank}}: {{rewards}}",
+		"rankRange": "- Clans auf Platz #{{from}} bis #{{to}}: {{rewards}}",
+		"participation": "- Jeder Clan mit mindestens {{minScore}} Punkten, zusätzlich zu seinem Rang: {{rewards}}",
+		"tierFrom": "- Ab {{min}} Punkten: {{rewards}}",
+		"tierRange": "- Von {{min}} bis {{max}} Punkten: {{rewards}}",
+		"none": "- Keine"
+	},
+	"rankRewards": {
+		"tooManyTiers": "Zu viele Belohnungsstufen.",
+		"invalidRange": "Stufe {{tier}}: ungültige Ränge (der erste Rang beginnt bei 1, der letzte ist leer oder größer oder gleich dem ersten).",
+		"overlap": "Stufe {{tier}}: sie überschneidet sich mit einer anderen Stufe.",
+		"tooManyItems": "Stufe {{tier}}: zu viele Gegenstände.",
+		"unknownItem": "Stufe {{tier}}: unbekannter Gegenstand.",
+		"invalidQuantity": "Stufe {{tier}}: ungültige Menge.",
+		"duplicateItem": "Stufe {{tier}}: derselbe Gegenstand ist doppelt aufgeführt."
+	}
+}

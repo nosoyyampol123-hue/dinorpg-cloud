@@ -1,0 +1,37 @@
+{
+	"name": "@drpg/renderer",
+	"version": "1.0.0",
+	"license": "PolyForm-Noncommercial-1.0.0",
+	"description": "Renders DinoRPG dinoz to PNG using @eternaltwin/dinorpg_animations + Puppeteer",
+	"private": true,
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "yarn tsc",
+		"build:watch": "yarn tsc --watch",
+		"typecheck": "yarn tsc --noEmit"
+	},
+	"dependencies": {
+		"@eternaltwin/dinorpg_animations": "^1.0.9",
+		"finalhandler": "^1.2.0",
+		"puppeteer": "^25.18.1",
+		"serve-static": "^1.15.0"
+	},
+	"files": [
+		"dist",
+		"src"
+	],
+	"devDependencies": {
+		"@types/finalhandler": "^1.2.3",
+		"@types/node": "^26.6.5",
+		"@types/serve-static": "^1.15.5",
+		"typescript": "^5.4.0"
+	}
+}

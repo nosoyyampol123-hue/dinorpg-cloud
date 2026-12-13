@@ -1,0 +1,756 @@
+{
+	"favoriteFightLimit": "You already have {{max}} favorite fights. Remove one to add another.",
+	"favoriteFightNotPvP": "Only fights between players can be added to favorites.",
+	"clanEvent": {
+		"overlap": "Another clan event is already ongoing or scheduled."
+	},
+	"clanChampionship": {
+		"notMonday": "The championship must start on a Monday.",
+		"noActive": "There is no active clan championship.",
+		"registrationsAlreadyOpen": "Registrations are already open.",
+		"notEnoughClans": "At least 2 registered clans are needed to start the matches.",
+		"startInPast": "The start date cannot be in the past.",
+		"noPlaces": "Select at least one valid place.",
+		"notInRegistration": "Championship registrations are not open.",
+		"alreadyRegistered": "Your clan is already registered in the championship.",
+		"notRegistered": "Your clan is not registered in the championship.",
+		"clanAtWar": "Your clan still has a war in progress.",
+		"registeredNoDelete": "Your clan is registered in the championship and cannot be disbanded.",
+		"rosterLocked": "Your clan is playing the championship: members cannot be excluded until the matches are over.",
+		"joinerAlreadyPlayed": "This player has already played a match of the current championship: they cannot join a registered clan until the matches are over.",
+		"alreadyPlayedNoJoin": "You have already played a match of the current championship: you cannot join a registered clan until the matches are over.",
+		"noLiveMatch": "No ongoing match for your clan.",
+		"replayUnavailable": "This match cannot be replayed.",
+		"notYourDinoz": "This Dinoz is not yours.",
+		"wrongPlace": "This Dinoz is not at the battle location.",
+		"dinozDead": "This Dinoz is dead.",
+		"dinozInGroup": "This Dinoz is part of a group.",
+		"dinozBusy": "This Dinoz is busy.",
+		"deadInMatch": "This Dinoz died in this match.",
+		"quotaReached": "Your clan has already committed 100 Dinoz to this match.",
+		"entryFull": "The entry column is full.",
+		"notOnBoard": "This Dinoz is not on the board.",
+		"notOnEntryColumn": "This Dinoz is not on your entry column.",
+		"enemyEntryColumn": "You cannot stop on the enemy entry column.",
+		"targetOnEntryColumn": "You cannot attack a Dinoz standing on its entry column.",
+		"noActionPoints": "This Dinoz has no action points left.",
+		"outOfBoard": "Outside the board.",
+		"obstacle": "An obstacle blocks the way.",
+		"cellOccupied": "This cell is already occupied by a Dinoz of your clan."
+	},
+	"noRight": "You do not have the required rights for this action.",
+	"tooManyActiveDinoz": "You have too many active Dinoz.",
+	"maxParticipantInThread": "You cannot add more than 9 people to this conversation",
+	"messageEmpty": "The message is empty.",
+	"messageTooLong": "The message is longer than {{max}} characters.",
+	"notEnoughMoney": "You don't have enough gold.",
+	"notEnoughNapo": "You don't have enough Napodino.",
+	"OnlyLettersAndNumbers": "Incorrect name ! You can only use between 3 and 16 letters or numbers.",
+	"notLeader": "This Dinoz is not the leader of its group.",
+	"concentration": "Your Dinoz is currently focused and can't do anything else at the moment.",
+	"missingIrma": "You need an Irma potion to do this action.",
+	"dead": "Your Dinoz is dead.",
+	"missingStatus": "One of your Dinoz doesn't fulfill the requirements to do this action.",
+	"noMovement": "Today, the swamp is flooded ! You can't move there. You'll have to wait tomorrow to get out of this quagmire.",
+	"shovelMine": "You wouldn't dig next to the Miner, would you?!",
+	"notEnoughIrma": "You don't have enough Irma's potion.",
+	"alreadyClaimed": "You already received the prize.",
+	"needToDoAllAction": "You still have fights to do.",
+	"noBruteFound": "No brute found.",
+	"noFight": "Today, the swamp is surrounded by a thick fog. You won't find any monsters to fight.",
+	"notEnoughItem": "You don't have enough of this item.",
+	"backpackFull": "There aren't any free space in the backpack of this Dinoz.",
+	"NotCursed": "Your Dinoz isn't cursed.",
+	"wrongQuantity": "Invalid quantity",
+	"notEnoughStorage": "You don't have enough space.",
+	"invalidOffer": "Invalid offer",
+	"bidIsLower": "Your bid is lower than the previous one.",
+	"notEnoughTickets": "You don't have enough treasury notes.",
+	"tooShortMessage": "Your message is too short.",
+	"existingNameClan": "An existing clan already has this name.",
+	"noDinozAtMarket": "You have no Dinoz at the market.",
+	"alreadyOffer": "You already have an offer ongoing.",
+	"bidsOngoing": "You still have ongoing bids.",
+	"inClan": "You still belong to a clan.",
+	"noClan": "You do not belong to a clan.",
+	"banPending": "You have a pending ban request.",
+	"AlreadyAtMaxHealth": "Your Dinoz is already at max health.",
+	"DinozIsDead": "Your Dinoz is dead.",
+	"DinozNotDead": "Your Dinoz is not dead.",
+	"tooManyMagicItemEquiped": "Your Dinoz cannot equip more magical items.",
+	"maxQuantityInventory": "You already have too many of this item in your inventory.",
+	"cannotClaim": "You cannot currently claim your earnings.",
+	"tooMuchIngredient": "You have an ingredient that will overflow the maximum limit.",
+	"tooMuchItem": "You have an item that will overflow the maximum limit.",
+	"equipedItems": "You cannot sell a Dinoz with equipped items.",
+	"offerInProgress": "You cannot cancel an offer with an ongoing bid.",
+	"maxFollowers": "You reached the maximum number of Dinoz in the group",
+	"knownSphereSkill": "Your Dinoz has already learned all the spherical skills in that element.",
+	"playerNotFound": "The player {{id}} was not found.",
+	"archivedPlayerNotFound": "The archive for player {{id}} was not found.",
+	"dinozNotFound": "The Dinoz {{id}} was not found.",
+	"dinozCannotLvlUp": "The Dinoz cannot level up because it is registered to the Inter Dojo Tournament.",
+	"reincarnationNotPossible": "A Dinoz needs to be level 40 or higher to reincarnate.",
+	"reincarnationWithEquippedItems": "You cannot reincarnate your Dinoz with equipped items.",
+	"clanWar": {
+		"noCastle": "Your clan has not built a castle.",
+		"noCastleOpponent": "The enemy castle is not built.",
+		"defenderAlreadyUnderAttack": "This clan is already attacked by too many opponents.",
+		"defenderActiveMax": "Your clan reached the maximum number of Dinoz in defense.",
+		"notWar": "The attack is no longer possible.",
+		"notEnoughIngredients": "This war costs {{cost}} :gold:, your clan does not have enough treasury to start it.",
+		"castleDestroyed": "The castle is destroyed.",
+		"castleFullLife": "Your castle has already the maximum number of :hp_castle:.",
+		"repairStackFull": "You cannot start more repairs.",
+		"notEnoughIngredientsForRepair": "You do not have enough ingredients to start this repair.",
+		"alreadyInDefense": "Your Dinoz is already part of the castle defense.",
+		"sameClan": "You cannot declare war to your own clan.",
+		"castleAlreadyBuilt": "The castle of your clan is already built.",
+		"notInDefense": "This Dinoz is not part of the castle's defense.",
+		"outdatedDefense": "Obsolete Defense"
+	},
+	"error": {
+		"notYourDinoz": "This Dinoz is not yours.",
+		"noDinozAtCemetary": "None of your Dinoz is at the cemetery.",
+		"dinozWrongLocation": "Your Dinoz cannot perform this action at this location.",
+		"dinozInventoryNotEmpty": "Your Dinoz must remove its equipment.",
+		"dinozNotAvailable": "Your Dinoz is not available to perform this action.",
+		"teamNotAvailable": "One or more members of the group are unavailable to perform this action.",
+		"notEnoughTickets": "You don't have enough tickets to perform this action.",
+		"noShopAccess": "You do not meet the requirements to access this shop.",
+		"tooManyItems": "You have too many items to perform this action.",
+		"notInYourClan": "You do not belong to the same clan."
+	},
+	"fb": {
+		"error": {
+			"tooYoungAccount": "Your account is still too young.",
+			"noTournamentOngoing": "There is no active tournament.",
+			"notEnoughPoints": "You don't have enough points to participate in the tournament.",
+			"alreadyCreatedDinoz": "You have already created a Dinoz today.",
+			"maxDinozReached": "The maximum number of Dinoz for this tournament has been reached."
+		},
+		"name": {
+			"prefix": {
+				"anne": "Anne",
+				"alt": "Alt",
+				"bor": "Bor",
+				"bel": "Bel",
+				"cri": "Cri",
+				"casse": "Casse",
+				"com": "Com",
+				"dur": "Dur",
+				"das": "Das",
+				"de": "De",
+				"eta": "Eta",
+				"ex": "Ex",
+				"fou": "Fou",
+				"gro": "Gro",
+				"gla": "Gla",
+				"henri": "Henri",
+				"ippo": "Ippo",
+				"iva": "Iva",
+				"jul": "Jul",
+				"kra": "Kra",
+				"krol": "Krol",
+				"le": "Le",
+				"ludo": "Ludo",
+				"mou": "Mou",
+				"mol": "Mol",
+				"nico": "Nico",
+				"nul": "Nul",
+				"pti": "Pti",
+				"pol": "Pol",
+				"pa": "Pa",
+				"qua": "Qua",
+				"ra": "Ra",
+				"rou": "Rou",
+				"super": "Super",
+				"sal": "Sal",
+				"truc": "Thing",
+				"top": "Top",
+				"ulti": "Ulti",
+				"von": "Von",
+				"va": "Va",
+				"yaka": "Yaka",
+				"genti": "Genti"
+			},
+			"middle": {
+				"lap": "lap",
+				"lim": "lim",
+				"lut": "lut",
+				"les": "les",
+				"lop": "lop",
+				"dat": "dat",
+				"dig": "dig",
+				"dup": "dup",
+				"des": "des",
+				"don": "don",
+				"mak": "mak",
+				"min": "min",
+				"mug": "mug",
+				"mel": "mel",
+				"moul": "moul",
+				"tap": "tap",
+				"tig": "tig",
+				"tut": "tut",
+				"tes": "tes",
+				"ton": "ton"
+			},
+			"suffix": {
+				"or": "or",
+				"ere": "ere",
+				"us": "us",
+				"os": "os",
+				"ox": "ox",
+				"ee": "ee",
+				"ule": "ule",
+				"isse": "is",
+				"sa": "sa",
+				"on": "on",
+				"ar": "ar",
+				"asse": "ack",
+				"ieux": "y",
+				"ourg": "urg",
+				"aise": "ai"
+			},
+			"title": {
+				"leGrand": "the Big",
+				"leMagnifique": "the Magic",
+				"lArme Ultime": "the Ultimate Weapon",
+				"leTueur": "the Assassin",
+				"lExterminateur": "the Exterminator",
+				"leGentil": "the Good",
+				"leTimide": "the Shy",
+				"leCatcheur": "the Wrestler",
+				"lEternel": "the Eternal",
+				"lePuissant": "the Powerful",
+				"leBoss": "the Boss",
+				"leDeratiseur": "the Smasher",
+				"leFaible": "the Weak",
+				"lePeureux": "the Coward",
+				"elToreador": "the Toreador",
+				"theKiller": "the Killer",
+				"leGeant": "the Giant",
+				"leGladiateur": "the Gladiator",
+				"leConquerant": "the Conqueror",
+				"lePretentieux": "the Pretentious",
+				"leDompteur": "the Tamer",
+				"leLaureat": "the Laureate",
+				"leSuperbe": "the Magnificent",
+				"leFier": "the Proud",
+				"leCharmeur": "the Charmer",
+				"leBrillant": "the Brilliant",
+				"leSorcier": "the Sorcerer",
+				"leProdigieux": "the Prodigy",
+				"leBienveillant": "the Benevolent"
+			},
+			"quality": {
+				"du75": "from the 501",
+				"du33": "repping the 973",
+				"deDinoville": "from Dinotown",
+				"enchante": "Delighted",
+				"magique": "Magic",
+				"rouge": "Red",
+				"noir": "Black",
+				"surdoue": "Gifted",
+				"indigent": "Indigent",
+				"surpuissant": "Overpowered",
+				"destructeur": "Destructive",
+				"apocalyptique": "Apocalyptic",
+				"2000": "2000",
+				"3000": "3000",
+				"poilu": "Hairy",
+				"acere": "Sharp",
+				"enAcier": "Steel",
+				"enOr": "Gold",
+				"enCarton": "Cardboard",
+				"vualaTele": "seen on TV",
+				"fantastique": "Fantastic",
+				"insignifiant": "Insignificant",
+				"inutile": "Useless",
+				"idiot": "Idiot",
+				"perime": "Expired",
+				"invisible": "Invisible"
+			}
+		}
+	},
+	"dojo": {
+		"qualif": {
+			"notEnoughRaces": "Your qualification team must include at least {{qty}} different races.",
+			"tooManyOfRace": "Your qualification team cannot include more than {{max}} dinoz of the same race."
+		},
+		"inexistantDojo": "The selected dojo does not exist.",
+		"dinozNotPlayer": "A Dinoz does not belong to the player.",
+		"alreadyFighted": "This Dinoz has already fought.",
+		"wrongDinozInTeam": "Your team must have between 5 and 10 Dinoz.",
+		"wrongDinozQuantity": "Your team must be composed of exactly {{qty}} Dinoz.",
+		"notEnoughDiversity": "Your team must be composed of {{qty}} different Dinoz races.",
+		"notEnoughGold": "You don't have enough gold to start the fight.",
+		"archiveNotFound": "The archive was not found.",
+		"inexistantOpponent": "Opponent not found.",
+		"notFightedOpponent": "Opponent already defeated.",
+		"qualificationOver": "The qualification phase is over.",
+		"dailySeriesOver": "You finished every wave of the day: your team cannot be changed until tomorrow.",
+		"teamAlreadyChanged": "You already selected your team today: it can only be changed from tomorrow.",
+		"dinozTooLowLevel": "A Dinoz does not have the required level (minimum level 10).",
+		"dinozTooHighLevel": "A Dinoz is above the maximum level authorized.",
+		"wrongRace": "A race of your team is not authorized in this tournament.",
+		"alreadyRegistered": "You already have a team registered for this tournament.",
+		"teamSize": "The teams must be composed of {{nb}} members with at least {{races}} different races.",
+		"teamSize_singleRace": "The team must be formed of {{nb}} members.",
+		"raceLimit": "The authorized races to participate are {{races}}.",
+		"levelLimit": "The maximum level limit is set to {{level}}.",
+		"poison": "Poison is enabled.",
+		"nopoison": "Poison is disabled.",
+		"goldReward": "{{value}} gold :gold:",
+		"itemReward": "{{quantity}} {{item}} :item_{{itemId}}:",
+		"qualificationMilestone": "**{{points}} points**: {{rewards}}.",
+		"newsTitle": "New Inter Dojo Tournament",
+		"newsCorpus": "# Tournament {{number}}\n## Archetype {{type}}\n{{description}}\nThe qualification phase will last until {{endQualif}}. The rules to create a team are:\n- {{rule1}}\n- {{rule2}}\n- {{rule3}}\n- {{rule4}}{{subRules}}\n{{voteResult}}## Rewards\nThe rewards are the following:\n- First place gets: a rare Tofufu egg, a legendary box and 12% of the cash prize.\n- Second, third and fourth places get: a Tofufu egg, an epic box and respectively 10%, 8% and 6% of the cash prize.\n- 5th to 8th place get: a rare box and 4% of the cash prize each.\n- 9th to 16th places get: a rare box and 2% of the cash prize each.\n- Those with only one win get: 1% of the cash prize each.\n- The others qualified get: 0.5% of the cash prize.\n# Rewards for Qualifiers\nDo not forget that there are rewards for players who reach certain point milestones by the end of the qualifiers! These rewards are cumulative each time a player reaches a new point milestone.\n{{qualificationRewards}}\n\nHappy tournament to all!"
+	},
+	"race": {
+		"1": "Moueffe",
+		"2": "Demon Moueffe",
+		"3": "Softpig",
+		"4": "Demon Softpig",
+		"5": "Winks",
+		"6": "Demon Winks",
+		"7": "Glidwings",
+		"8": "Demon Glidwings",
+		"9": "Castivorous",
+		"10": "Rocky",
+		"11": "Pteroz",
+		"12": "Cloudoz",
+		"13": "Sirain",
+		"14": "Hippoclamp",
+		"15": "Gorilloz",
+		"16": "Demon Gorilloz",
+		"17": "Wanwan",
+		"18": "Demon Wanwan",
+		"19": "Santaz",
+		"20": "Feross",
+		"21": "Kabuki",
+		"22": "Demon Kabuki",
+		"23": "Mahamuti",
+		"24": "Etherwasp",
+		"25": "Tofufu",
+		"26": "Quetzu",
+		"27": "Smog",
+		"28": "Tricerithumps"
+	},
+	"position": {
+		"1": "First",
+		"2": "Second",
+		"3": "Third",
+		"4": "Fourth",
+		"5": "Fifth"
+	},
+	"item": {
+		"name": {
+			"void_sphere": "Void Sphere | Void Spheres",
+			"souffet_egg": "Etherwasp Egg | Etherwasp Eggs",
+			"toufufu_baby": "Baby Tofufu | Tofufu Babies",
+			"toufufu_baby_rare": "Rare Baby Tofufu | Rare Tofufu Babies",
+			"golden_napodino": "Golden Napodino | Golden Napodinos",
+			"box_epic": "Epic Box | Epic Boxes",
+			"box_legendary": "Legendary Box | Legendary Boxes",
+			"feross_egg_christmas": "Christmas Feross Egg",
+			"smog_egg_christmas_green": "Green Christmas Smog Egg",
+			"smog_egg_christmas_blue": "Blue Christmas Smog Egg",
+			"triceragnon_baby_rare": "Rare baby Triceragnon",
+			"triceragnon_baby": "Baby Triceragnon",
+			"christmas_egg": "Christmas egg | Christmas eggs",
+			"treasure_coupon": "Treasury Note | Treasury Notes",
+			"mahamuti_egg": "Baby Mahamuti",
+			"mahamuti_egg_rare": "Rare Baby Mahamuti",
+			"santaz_egg_rare": "Rare Santaz Egg"
+		}
+	},
+	"reward": {
+		"perle": "Fountain Pearl",
+		"pteroz": "Pteroz Trophy",
+		"hippo": "Hippoclamps Trophy",
+		"rocky": "Rockies Trophy",
+		"quetzu": "Quetzus Trophy",
+		"labowi": "Smogs Trophy",
+		"tour": "Dinoland Tour",
+		"vener": "Venerable's Eye",
+		"taurus": "Taurus the magnificent",
+		"belius": "Belius the illustrious",
+		"scorp": "Ironclad Scorpius",
+		"msg": "Official Dinoland Stamps",
+		"magnet": "Negative Lodestone Shard",
+		"plume": "Sidereal Feather",
+		"kaura": "Kabuki Aura",
+		"demon": "Demon Scroll",
+		"pmi": "Illustrated Mission Guidebook",
+		"pda": "Diamantite Pebble",
+		"dico1": "Dictionary",
+		"dicarb": "Arborian Dictionary",
+		"caush": "Mandragore Doll",
+		"fmedal": "3-Eyed Medallion",
+		"pac": "Scroll of Compiled Abilities"
+	},
+	"tournament": {
+		"uncommon": "uncommon races",
+		"common": "common races",
+		"fire": "fire prone races",
+		"water": "water prone races",
+		"wood": "wood prone races",
+		"air": "air prone races",
+		"lightning": "lightning prone races",
+		"ffa": "all races",
+		"bipede": "all biped races",
+		"quadrupede": "all quadruped races",
+		"flying": "all flying or crawling races",
+		"anti_poison": "all races without an affinity with poison",
+		"hippo": "only hippoclamps",
+		"demons": "only demons",
+		"vote": {
+			"newsTitle": "Inter Dojo Tournament {{number}}: vote for the format!",
+			"newsCorpus": "# Vote for Tournament {{number}}\nThe qualifications are over! Choose the format of the next tournament among the following proposals:\n\n{{candidates}}\n\nThe vote is open until {{endDate}}. The format will be drawn when the tournament is created: each proposal has as many chances as its number of votes plus one.\nThe level limit, the poison, as well as the team size and the number of races (when the format does not impose them) will be drawn when the tournament is created.",
+			"teamSize": "Teams are made of {{nb}} members.",
+			"teamSizes": "Teams are made of {{sizes}} members.",
+			"raceMinimum": "At least {{races}} different races per team.",
+			"result": "## Vote result\n{{results}}",
+			"resultLine": "{{name}}: {{votes}} vote(s)"
+		},
+		"archetype": {
+			"meta": {
+				"races": {
+					"name": "Races",
+					"description": "Who may enter: only some races or some Dinoz are allowed."
+				},
+				"restrictive": {
+					"name": "Restrictive",
+					"description": "Every race, but a constraint on how the Dinoz are built: elements, skills or levels."
+				},
+				"ffa": {
+					"name": "Free for all",
+					"description": "Every race, no restriction on races or builds: only the team size changes."
+				},
+				"echo": {
+					"name": "Echo",
+					"description": "Rules computed from the previous tournaments, to break the established metas and rotate the races."
+				}
+			},
+			"sub": {
+				"monorace": {
+					"name": "Single race",
+					"description": "Only the {{races}} race is allowed."
+				},
+				"clan": {
+					"name": "Clan",
+					"description": "The whole team must be of the same race, of your choice."
+				},
+				"duo_race": {
+					"name": "Race duo",
+					"description": "Only the {{races}} races are allowed, with at least one Dinoz of each."
+				},
+				"trio_race": {
+					"name": "Race trio",
+					"description": "Only the {{races}} races are allowed, with at least one Dinoz of each."
+				},
+				"binomes": {
+					"name": "Pairs",
+					"description": "The team is made of pairs of Dinoz of the same race (4 or 6 Dinoz)."
+				},
+				"common": {
+					"name": "Common races",
+					"description": "Only the common races are allowed: {{races}}."
+				},
+				"uncommon": {
+					"name": "Uncommon races",
+					"description": "Only the uncommon races are allowed: {{races}}."
+				},
+				"flying": {
+					"name": "Flyers",
+					"description": "Only the flying races are allowed: {{races}}."
+				},
+				"terrestrial": {
+					"name": "Ground dwellers",
+					"description": "Only the ground races are allowed: {{races}}."
+				},
+				"bipede": {
+					"name": "Bipeds",
+					"description": "Only the biped races are allowed: {{races}}."
+				},
+				"quadrupede": {
+					"name": "Quadrupeds",
+					"description": "Only the quadruped races are allowed: {{races}}."
+				},
+				"element_native": {
+					"name": "Elemental natives",
+					"description": "Only the native races of the {{element}} element are allowed: {{races}}."
+				},
+				"demons": {
+					"name": "Demons",
+					"description": "Only demon Dinoz are allowed."
+				},
+				"no_demon": {
+					"name": "No demon",
+					"description": "Demon Dinoz are forbidden."
+				},
+				"demon_captain": {
+					"name": "Demon captain",
+					"description": "The team must have exactly one demon Dinoz."
+				},
+				"follow_the_demon": {
+					"name": "Follow the demon",
+					"description": "A demon captain leads the team: exactly one demon Dinoz, all the others of its race and not demons."
+				},
+				"element_min": {
+					"name": "Minimum element",
+					"description": "Every Dinoz must have at least {{min}} level ups in {{element}}."
+				},
+				"element_dominant": {
+					"name": "Dominant element",
+					"description": "The most levelled element of every Dinoz must be {{element}}."
+				},
+				"elemental_purity": {
+					"name": "Elemental purity",
+					"description": "All the Dinoz must share the same dominant element, of your choice."
+				},
+				"rainbow": {
+					"name": "Rainbow",
+					"description": "Every Dinoz must have a different dominant element (3 to 5 Dinoz)."
+				},
+				"specialists": {
+					"name": "Specialists",
+					"description": "Every Dinoz must have at least {{pct}}% of its level ups in a single element."
+				},
+				"balanced": {
+					"name": "Balanced",
+					"description": "No Dinoz may have more than {{pct}}% of its level ups in the same element."
+				},
+				"skill_required": {
+					"name": "Required skill",
+					"description": "Every Dinoz must have the {{skill}} skill."
+				},
+				"skill_forbidden": {
+					"name": "Forbidden skill",
+					"description": "The {{skill}} skill is forbidden."
+				},
+				"summoners": {
+					"name": "Summoners",
+					"description": "Every Dinoz must have at least one invocation."
+				},
+				"no_summon": {
+					"name": "No invocation",
+					"description": "Invocations are forbidden."
+				},
+				"ether_adepts": {
+					"name": "Ether adepts",
+					"description": "Every Dinoz must have at least {{min}} skills of the Ether tree."
+				},
+				"purists": {
+					"name": "Purists",
+					"description": "No skill of the Ether tree nor sphere skill is allowed."
+				},
+				"full_diversity": {
+					"name": "Full diversity",
+					"description": "All the Dinoz of the team must be of different races."
+				},
+				"level_budget": {
+					"name": "Level budget",
+					"description": "The sum of the levels of the team must not exceed {{pct}}% of the maximum level times the team size."
+				},
+				"promotion": {
+					"name": "Class of",
+					"description": "The level gap between the highest and the lowest Dinoz of the team must not exceed {{max}}."
+				},
+				"ffa_solo": {
+					"name": "Solo",
+					"description": "Every race, a single Dinoz per team."
+				},
+				"ffa_duo": {
+					"name": "Duo",
+					"description": "Every race, teams of 2 Dinoz."
+				},
+				"ffa_trio": {
+					"name": "Trio",
+					"description": "Every race, teams of 3 Dinoz."
+				},
+				"ffa_squad": {
+					"name": "Squad",
+					"description": "Every race, teams of 5 Dinoz."
+				},
+				"ffa_legion": {
+					"name": "Legion",
+					"description": "Every race, teams of 6 Dinoz."
+				},
+				"ffa_open": {
+					"name": "Open",
+					"description": "Every race, no restriction: the team size is drawn at random."
+				},
+				"anti_meta": {
+					"name": "Anti-meta",
+					"description": "The races most present among the qualified teams of the last tournament are forbidden: {{forbidden}}."
+				},
+				"outsiders": {
+					"name": "Underdogs",
+					"description": "Only the least registered races of the last 3 tournaments are allowed: {{races}}."
+				},
+				"vedettes": {
+					"name": "Stars",
+					"description": "Only the races of the day of the previous qualification are allowed: {{races}}."
+				},
+				"champion_ban": {
+					"name": "Champions banned",
+					"description": "The races of the champion team of the last tournament are forbidden: {{forbidden}}."
+				},
+				"heritage": {
+					"name": "Legacy",
+					"description": "The team must have at least one Dinoz of a race of the champion team of the last tournament: {{required}}."
+				},
+				"skill_echo": {
+					"name": "Skill echo",
+					"description": "The most widespread skill among the finalists of the last tournament is forbidden: {{skill}}."
+				}
+			},
+			"rule": {
+				"forbiddenRaces": "Forbidden races: {{races}}.",
+				"demon_only": "Demon Dinoz only.",
+				"demon_none": "No demon Dinoz.",
+				"demon_exactlyOne": "Exactly one demon Dinoz.",
+				"sameRace": "The whole team is of the same race.",
+				"pairs": "Team made of pairs of the same race.",
+				"distinctRaces": "All the Dinoz are of different races.",
+				"requireOneOf": "At least one Dinoz of race {{races}}.",
+				"elementMin": "At least {{min}} level ups in {{element}} per Dinoz.",
+				"elementDominant": "Dominant element of every Dinoz: {{element}}.",
+				"elementPurity": "All the Dinoz share the same dominant element.",
+				"rainbow": "Every Dinoz has a different dominant element.",
+				"specialistPct": "At least {{value}}% of the level ups in a single element.",
+				"balancedPct": "At most {{value}}% of the level ups in the same element.",
+				"skillRequired": "Required skill: {{skill}}.",
+				"skillForbidden": "Forbidden skill: {{skill}}.",
+				"summon_required": "At least one invocation per Dinoz.",
+				"summon_none": "No invocation.",
+				"purist": "No Ether nor sphere skill.",
+				"etherMin": "At least {{value}} Ether skills per Dinoz.",
+				"levelBudgetPct": "Sum of the levels at most {{value}}% of the maximum level × the team size.",
+				"levelSpread": "Level gap of at most {{value}} within the team."
+			},
+			"error": {
+				"teamSize": "Your team must have exactly {{qty}} Dinoz.",
+				"wrongRace": "The {{race}} race is not allowed in this tournament.",
+				"levelTooHigh": "A Dinoz exceeds the maximum level allowed ({{max}}).",
+				"notEnoughRaces": "Your team must have at least {{qty}} different races.",
+				"forbiddenRace": "The {{race}} race is forbidden in this tournament.",
+				"demonOnly": "Only demon Dinoz are allowed.",
+				"demonNone": "Demon Dinoz are forbidden.",
+				"demonExactlyOne": "Your team must have exactly one demon Dinoz.",
+				"sameRace": "All the Dinoz of your team must be of the same race.",
+				"pairs": "Your team must be made of pairs of Dinoz of the same race.",
+				"distinctRaces": "All the Dinoz of your team must be of different races.",
+				"requireOneOf": "Your team must have at least one Dinoz of one of these races: {{races}}.",
+				"elementMin": "Every Dinoz must have at least {{min}} level ups in {{element}}.",
+				"elementDominant": "The most levelled element of every Dinoz must be {{element}}.",
+				"elementPurity": "All the Dinoz of your team must share the same dominant element.",
+				"rainbow": "Every Dinoz of your team must have a different dominant element.",
+				"specialist": "Every Dinoz must have at least {{pct}}% of its level ups in a single element.",
+				"balanced": "No Dinoz may have more than {{pct}}% of its level ups in the same element.",
+				"skillRequired": "Every Dinoz must have the {{skill}} skill.",
+				"skillForbidden": "The {{skill}} skill is forbidden in this tournament.",
+				"summonRequired": "Every Dinoz must have at least one invocation.",
+				"summonNone": "Invocations are forbidden in this tournament.",
+				"purist": "Ether tree skills and sphere skills are forbidden in this tournament.",
+				"etherMin": "Every Dinoz must have at least {{min}} skills of the Ether tree.",
+				"levelBudget": "The sum of the levels of your team ({{sum}}) exceeds the maximum allowed ({{max}}).",
+				"levelSpread": "The level gap between your Dinoz must not exceed {{max}}."
+			},
+			"element": {
+				"fire": "Fire",
+				"wood": "Wood",
+				"water": "Water",
+				"lightning": "Lightning",
+				"air": "Air"
+			},
+			"skill": {
+				"11101": "Burning Claws",
+				"11102": "Wrath",
+				"11103": "Strength",
+				"21101": "Carapace",
+				"21102": "Savagery",
+				"21103": "Endurance",
+				"31101": "Water Cannon",
+				"31102": "Perception",
+				"31103": "Mutation",
+				"41101": "Intelligence",
+				"41102": "Focus",
+				"41103": "Celerity",
+				"51101": "Agility",
+				"51102": "Strategy",
+				"51103": "Mistral",
+				"11403": "Torch",
+				"11404": "Self-Control",
+				"21301": "Primal State",
+				"21309": "Magic Resistance",
+				"21401": "Gorilloz Spirit",
+				"31302": "Petrification",
+				"31309": "Sumo",
+				"31311": "Aqueous Clone",
+				"41201": "Concentration",
+				"41305": "Adrenaline",
+				"41309": "Ambush",
+				"51305": "Specialist",
+				"51311": "Vivacious Wind"
+			}
+		}
+	},
+	"announce": {
+		"dinoz": "$t(position.{{position}}) $t(race.{{race}}) to reach level {{level}}!",
+		"epic": "Congratulations to {{player}} who is the $t(position.{{position}}) player to obtain the reward $t(reward.{{reward}})!"
+	},
+	"dungeon": {
+		"wrongPlace": "Your Dinoz is not at the entrance of the dungeon.",
+		"wrongTeam": "A group is already exploring this dungeon.",
+		"noRun": "You have never visited this dungeon.",
+		"notAtExit": "You cannot leave the dungeon from here!",
+		"notHealing": "You cannot use this item here, you must go to a healing zone.",
+		"notFound": "This dungeon does not exist."
+	},
+	"UnavailableReason": {
+		"frozen": "Your Dinoz is frozen.",
+		"unfreezing": "Your Dinoz is being unfrozen.",
+		"defending": "Your Dinoz is defending your Clan castle.",
+		"restingAttack": "Your Dinoz is recovering from its fight.",
+		"clanChampionship": "Your Dinoz is on the Clan Championship board (healing only).",
+		"sacrificed": "Your Dinoz is sacrificed.",
+		"unsacrificing": "Your Dinoz is being resurrected.",
+		"selling": "Your Dinoz is in auction.",
+		"superdom": "Your Dinoz is at the Superdom.",
+		"resting": "Your Dinoz is resting.",
+		"dungeon": "Your Dinoz is exploring a dungeon."
+	},
+	"fb_tournament": {
+		"noOpponent": "There is no one to fight at the moment"
+	},
+	"ongoingDojoTournament": "You are participating in an ongoing Dojo Tournament",
+	"eventClosure": {
+		"newsTitle": "End of the {{event}} event {{season}}",
+		"name": {
+			"CHRISTMAS": "Christmas",
+			"VALENTINE": "Valentine's Day"
+		},
+		"newsCorpus": "# Final clan ranking\n{{ranking}}\n\n# Rewards\nThe rewards have been delivered automatically to your inventories.\n## Clan rewards\nEach member of the clan at the end of the event receives:\n{{rankRewards}}{{participation}}\n## Individual rewards\nBased on your personal points, with or without a clan, on top of the clan rewards:\n{{individualRewards}}\n\nThank you all for taking part!",
+		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} points",
+		"noRanking": "No clan scored any points.",
+		"rankSingle": "- Clan ranked #{{rank}}: {{rewards}}",
+		"rankRange": "- Clans ranked #{{from}} to #{{to}}: {{rewards}}",
+		"participation": "- Every clan with at least {{minScore}} points, on top of its rank: {{rewards}}",
+		"tierFrom": "- From {{min}} points: {{rewards}}",
+		"tierRange": "- From {{min}} to {{max}} points: {{rewards}}",
+		"none": "- None"
+	},
+	"rankRewards": {
+		"tooManyTiers": "Too many reward tiers.",
+		"invalidRange": "Tier {{tier}}: invalid ranks (the first rank starts at 1, the last rank is empty or greater than or equal to the first).",
+		"overlap": "Tier {{tier}}: it overlaps another tier.",
+		"tooManyItems": "Tier {{tier}}: too many items.",
+		"unknownItem": "Tier {{tier}}: unknown item.",
+		"invalidQuantity": "Tier {{tier}}: invalid quantity.",
+		"duplicateItem": "Tier {{tier}}: the same item is listed twice."
+	}
+}

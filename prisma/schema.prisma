@@ -1,0 +1,1547 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../../prisma"
+  previewFeatures = ["nativeDistinct", "relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Concentration {
+  id    Int     @id(map: "PK_8e5d1783d48bab689b191b0d2af") @default(autoincrement())
+  dinoz Dinoz[]
+
+  @@map("concentration")
+}
+
+model Dinoz {
+  championshipPieces ClanChampionshipPiece[]
+  id                 Int                     @id(map: "PK_297ca7f55b56853c204d8301fb6") @default(autoincrement())
+  leaderId           Int?                    @map("following")
+  name               String                  @db.VarChar
+  raceId             Int
+  level              Int
+  nextUpElementId    Int
+  nextUpAltElementId Int
+  placeId            Int
+  canChangeName      Boolean
+  display            String                  @db.VarChar
+  life               Int
+  maxLife            Int
+  experience         Int
+  nbrUpFire          Int
+  nbrUpWood          Int
+  nbrUpWater         Int
+  nbrUpLightning     Int
+  nbrUpAir           Int
+  createdDate        DateTime                @default(now()) @db.Timestamp(6)
+  updatedDate        DateTime                @default(now()) @updatedAt @db.Timestamp(6)
+  order              Int?
+  concentrationId    Int?
+  castleId           Int?
+  castle             ClanCastle?             @relation(fields: [castleId], references: [id])
+  fight              Boolean                 @default(true)
+  gather             Boolean                 @default(true)
+  remaining          Int                     @default(2)
+  FBTournamentStep   Int                     @default(0)
+  unavailableReason  UnavailableReason?
+  unavailableUntil   DateTime?
+  seed               String                  @default(dbgenerated("uuid_generate_v4()"))
+  playerId           String                  @db.Uuid
+  buildId            String?                 @db.Uuid
+  build              DinozBuild?             @relation(fields: [buildId], references: [id], onDelete: SetNull)
+  catches            DinozCatch[]
+  dungeonRun         DungeonRun?             @relation("DungeonRunLeader")
+  logs               Log[]
+  Moderation         Moderation[]
+  offers             Offer[]
+  Pantheon           Pantheon[]
+  player             Player                  @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_064135f23ecaf0207af9926d7c9")
+  concentration      Concentration?          @relation(fields: [concentrationId], references: [id], onUpdate: NoAction, map: "FK_693d1e839cbd13471ff3721b994")
+  leader             Dinoz?                  @relation("DinozFollowers", fields: [leaderId], references: [id])
+  followers          Dinoz[]                 @relation("DinozFollowers")
+  items              DinozItem[]
+  dinozItemsToDinoz  DinozItemToDinoz[]
+  missions           DinozMission[]
+  skills             DinozSkill[]
+  unlockableSkills   DinozSkillUnlockable[]
+  status             DinozStatus[]
+  npcs               NPC[]
+  DojoOpponents      DojoOpponents[]
+  DojoTeam           DojoTeam[]
+  DojoQualifPool     DojoQualifPool[]
+  TournamentTeam     TournamentTeam[]
+
+  @@index([playerId], map: "idx_playerId")
+  @@index([buildId])
+  @@index([leaderId])
+  @@map("dinoz")
+}
+
+model DinozItem {
+  id               Int                @id(map: "PK_c02e01190111511642a4c3538f0") @default(autoincrement())
+  itemId           Int
+  dinozId          Int?
+  dinoz            Dinoz?             @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_37055da55534196f2248a1b5c6d")
+  dinozItemToDinoz DinozItemToDinoz[]
+  GameDinoz        GameDinoz?         @relation(fields: [gameDinozId], references: [id], onDelete: Cascade)
+  gameDinozId      Int?
+
+  @@index([dinozId])
+  @@map("dinoz_item")
+}
+
+model DinozItemToDinoz {
+  dinozId     Int
+  dinozItemId Int
+  dinoz       Dinoz      @relation(fields: [dinozId], references: [id], onDelete: Cascade, map: "FK_4e81bd56b675264ba5f30a5f109")
+  dinoz_item  DinozItem  @relation(fields: [dinozItemId], references: [id], onDelete: Cascade, map: "FK_e90f6271f11b3522312139ef3a9")
+  GameDinoz   GameDinoz? @relation(fields: [gameDinozId], references: [id], onDelete: Cascade)
+  gameDinozId Int?
+
+  @@id([dinozId, dinozItemId], map: "PK_e7161ad9702ca574280cf1a1617")
+  @@index([dinozId], map: "IDX_4e81bd56b675264ba5f30a5f10")
+  @@index([dinozItemId], map: "IDX_e90f6271f11b3522312139ef3a")
+  @@map("dinoz_items_dinoz_item")
+}
+
+model DinozMission {
+  id         Int      @id(map: "PK_dfeb1245e68d72db9a6c9402ab7") @default(autoincrement())
+  missionId  Int
+  dinozId    Int?
+  step       Int
+  isFinished Boolean?
+  progress   Int?
+  dinoz      Dinoz?   @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_f408ddb692ab5519808f24fb2b7")
+
+  @@unique([missionId, dinozId])
+  @@index([dinozId])
+  @@map("dinoz_mission")
+}
+
+model DinozSkill {
+  id          Int        @id(map: "PK_c4109fad8627da673d3614fbc01") @default(autoincrement())
+  skillId     Int
+  state       Boolean    @default(true)
+  dinozId     Int?
+  dinoz       Dinoz?     @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_5662d0ad643e55696f10bcbc858")
+  GameDinoz   GameDinoz? @relation(fields: [gameDinozId], references: [id], onDelete: Cascade)
+  gameDinozId Int?
+
+  @@unique([skillId, dinozId])
+  @@index([dinozId])
+  @@map("dinoz_skill")
+}
+
+model DinozSkillUnlockable {
+  id          Int        @id(map: "PK_f61132504207a4379a96a324e93") @default(autoincrement())
+  skillId     Int
+  dinozId     Int?
+  dinoz       Dinoz?     @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_db6b95479693f3e4b5948800cf8")
+  GameDinoz   GameDinoz? @relation(fields: [gameDinozId], references: [id], onDelete: Cascade)
+  gameDinozId Int?
+
+  @@map("dinoz_skill_unlockable")
+}
+
+model DinozStatus {
+  id          Int        @id(map: "PK_149653f1934603aede93803c9de") @default(autoincrement())
+  statusId    Int
+  dinozId     Int?
+  dinoz       Dinoz?     @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_ec5230fd4ad653770e13558df7d")
+  gameDinozId Int?
+  gameDinoz   GameDinoz? @relation(fields: [gameDinozId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([statusId, dinozId])
+  @@index([dinozId])
+  @@map("dinoz_status")
+}
+
+model DinozBuild {
+  id        String  @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  playerId  String  @db.Uuid
+  player    Player  @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  skills    Int[]   @default([])
+  shareable Boolean @default(false)
+  name      String  @db.VarChar
+  dinozs    Dinoz[]
+
+  @@index([playerId, shareable])
+}
+
+model migrations {
+  id        Int    @id(map: "PK_8c82d7f526340ab734260ea46be") @default(autoincrement())
+  timestamp BigInt
+  name      String @db.VarChar
+}
+
+model News {
+  id           Int        @id(map: "PK_39a43dfcb6007180f04aff2357e") @default(autoincrement())
+  title        String?    @db.VarChar
+  type         NewsType   @default(update)
+  image        Bytes?
+  frenchTitle  String?    @db.VarChar
+  frenchText   String?    @db.VarChar
+  englishTitle String?    @db.VarChar
+  englishText  String?    @db.VarChar
+  spanishTitle String?    @db.VarChar
+  spanishText  String?    @db.VarChar
+  germanTitle  String?    @db.VarChar
+  germanText   String?    @db.VarChar
+  createdDate  DateTime   @default(now()) @db.Timestamp(6)
+  updatedDate  DateTime   @default(now()) @updatedAt @db.Timestamp(6)
+  poll         Poll?
+  likedBy      NewsLike[]
+
+  @@map("news")
+}
+
+model Poll {
+  id          Int          @id @default(autoincrement())
+  newsId      Int          @unique
+  isActive    Boolean      @default(true)
+  createdDate DateTime     @default(now()) @db.Timestamp(6)
+  endDate     DateTime     @db.Timestamp(6)
+  news        News         @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  options     PollOption[]
+  votes       PollVote[]
+
+  @@map("polls")
+}
+
+model PollOption {
+  id          Int        @id @default(autoincrement())
+  pollId      Int
+  optionText  String     @db.VarChar
+  /// Translated labels of the option (Record<Lang, string>), optionText is the fallback
+  labels      Json?      @db.JsonB
+  orderIndex  Int        @default(0)
+  createdDate DateTime   @default(now()) @db.Timestamp(6)
+  poll        Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes       PollVote[]
+
+  @@index([pollId])
+  @@map("poll_options")
+}
+
+model PollVote {
+  id           Int        @id @default(autoincrement())
+  pollId       Int
+  pollOptionId Int
+  playerId     String     @db.Uuid
+  votedAt      DateTime   @default(now()) @db.Timestamp(6)
+  poll         Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  pollOption   PollOption @relation(fields: [pollOptionId], references: [id], onDelete: Cascade)
+  player       Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, playerId], name: "unique_player_vote_per_poll")
+  @@index([pollId])
+  @@index([playerId])
+  @@index([pollId, playerId])
+  @@map("poll_votes")
+}
+
+model NewsLike {
+  newsId    Int
+  playerId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+
+  news News @relation(fields: [newsId], references: [id])
+
+  @@id([newsId, playerId])
+  @@index([newsId])
+}
+
+model NPC {
+  id      Int    @id(map: "PK_f88acee050bfea2111b399ab49b") @default(autoincrement())
+  npcId   Int
+  step    String @db.VarChar
+  dinozId Int?
+  dinoz   Dinoz? @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_90ce8a070feaea28d5a39295762")
+
+  @@unique([npcId, dinozId])
+  @@index([dinozId])
+  @@map("npc")
+}
+
+model Player {
+  customText             String?
+  name                   String                  @db.VarChar
+  connexionToken         String                  @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  money                  Int
+  quetzuBought           Int
+  leader                 Boolean                 @default(false)
+  engineer               Boolean                 @default(false)
+  cooker                 Boolean                 @default(false)
+  shopKeeper             Boolean                 @default(false)
+  merchant               Boolean                 @default(false)
+  priest                 Boolean                 @default(false)
+  teacher                Boolean                 @default(false)
+  createdDate            DateTime                @default(now()) @db.Timestamp(6)
+  updatedDate            DateTime                @default(now()) @updatedAt @db.Timestamp(6)
+  lastLogin              DateTime                @default(now()) @db.Timestamp(6)
+  clanId                 Int?
+  clan                   Clan?                   @relation(fields: [clanId], references: [id], onDelete: SetNull)
+  matelasseur            Boolean                 @default(false)
+  messie                 Boolean                 @default(false)
+  labruteDone            Boolean                 @default(false)
+  role                   AdminRole               @default(PLAYER)
+  lang                   Lang                    @default(fr)
+  dailyGridRewards       Int                     @default(0)
+  skipFight              Boolean                 @default(false)
+  skipLevel              Boolean                 @default(false)
+  autoReequipItems       Boolean                 @default(false)
+  bypassGatheringGrid    Boolean                 @default(false)
+  shareArchivedData      Boolean                 @default(false)
+  archivedSiteId         Int?
+  displayedNotifications Int                     @default(3)
+  banCaseId              Int?                    @unique
+  discoveredSkills       Int[]                   @default([])
+  lastVersionSeen        String                  @default("0.16.3")
+  tosAccepted            Boolean                 @default(false)
+  id                     String                  @id(map: "PK_65edadc946a7faf4b638d5e8885") @unique(map: "player_id_idx") @db.Uuid
+  leaderOf               Clan?                   @relation("leader")
+  ClanHistory            ClanHistory[]
+  ClanJoinRequest        ClanJoinRequest?        @relation("clanRequest")
+  ClanMember             ClanMember?
+  createdConversations   Conversation[]          @relation("CreatedConversations")
+  Conversation           Conversation[]
+  logs                   Log[]
+  messages               Message[]
+  reportedCases          Moderation[]            @relation("ReporterRelation")
+  targetedCases          Moderation[]            @relation("TargetRelation")
+  notifications          Notification[]
+  offers                 Offer[]
+  bids                   OfferBid[]
+  Pantheon               Pantheon[]
+  conversations          Participants[]
+  usernameHistory        UsernameHistory[]
+  ClanMessage            ClanMessage[]
+  dinoz                  Dinoz[]
+  banCase                Moderation?             @relation("AcceptedBan", fields: [banCaseId], references: [id])
+  playerTracking         PlayerTracking[]
+  dinozShop              PlayerDinozShop[]
+  demonShop              PlayerDemonShop[]
+  gathers                PlayerGather[]
+  ingredients            PlayerIngredient[]
+  items                  PlayerItem[]
+  quests                 PlayerQuest[]
+  rewards                PlayerReward[]
+  ranking                Ranking?
+  Dojo                   Dojo?
+  FightArchive           FightArchive[]          @relation("PlayerRelation")
+  LeftFightArchives      FightArchive[]          @relation("LeftPlayerRelation")
+  RightFightArchives     FightArchive[]          @relation("RightPlayerRelation")
+  FightWatched           FightWatched[]
+  GameDinoz              GameDinoz[]
+  ips                    PlayerIp[]
+  pollVotes              PollVote[]
+  Events                 Events[]
+  eventClanContributions EventClanContribution[]
+  dinozBuilds            DinozBuild[]
+  dungeonRuns            DungeonRun[]
+  eternaltwinToken       PlayerEternaltwinToken?
+
+  @@map("player")
+}
+
+/// The Eternaltwin OAuth access token obtained for a player, used to call the Eternaltwin API
+/// (the forum) on their behalf.
+///
+/// The `refresh_token` Eternaltwin returns is deliberately not stored: no refresh flow is
+/// implemented server-side, so it is exchangeable for nothing and keeping it would only be one
+/// more secret at rest. When a token stops working, the player is sent through authorization again.
+model PlayerEternaltwinToken {
+  playerId    String    @id @db.Uuid
+  player      Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  accessToken String
+  /// The scope requested at authorization time. Eternaltwin's token response reports no granted
+  /// scope, so this records what was asked for, not a guarantee of what was given: only a real
+  /// call settles that.
+  scope       String
+  obtainedAt  DateTime  @default(now()) @db.Timestamp(6)
+  expiresAt   DateTime? @db.Timestamp(6)
+  /// Last time the token was confirmed against Eternaltwin (`auth/self`), at login or by the periodic
+  /// check of `authPlayer`. Eternaltwin revokes the tokens of banned users without telling the game:
+  /// this is how a revoked token is noticed. `null` until the first check.
+  checkedAt   DateTime? @db.Timestamp(6)
+
+  @@map("player_eternaltwin_token")
+}
+
+model PlayerIp {
+  id       Int    @id @default(autoincrement())
+  ip       String @db.Inet
+  playerId String @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, ip])
+  @@index([ip])
+}
+
+model Dojo {
+  id                   String                 @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  playerId             String                 @unique() @db.Uuid
+  player               Player                 @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  team                 DojoTeam[]
+  activeChallenge      Json                   @db.JsonB
+  DojoChallengeHistory DojoChallengeHistory[]
+  reputation           Int                    @default(0)
+  DojoOpponents        DojoOpponents[]
+  teamUpdate           DateTime?
+  dailyReset           Int                    @default(0)
+  TournamentTeam       TournamentTeam?        @relation(fields: [tournamentTeamId], references: [id])
+  tournamentTeamId     String?                @unique @db.Uuid
+
+  @@index([playerId])
+  @@map("dojo")
+}
+
+model DojoTeam {
+  id      String  @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  dojoId  String  @db.Uuid
+  dojo    Dojo    @relation(fields: [dojoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dinozId Int
+  dinoz   Dinoz   @relation(fields: [dinozId], onDelete: Cascade, references: [id])
+  fighted Boolean @default(false)
+
+  @@unique([dojoId, dinozId])
+  @@index([dojoId])
+}
+
+model DojoOpponents {
+  id       String  @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  dojoId   String  @db.Uuid
+  dojo     Dojo    @relation(fields: [dojoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dinozId  Int
+  dinoz    Dinoz   @relation(fields: [dinozId], onDelete: Cascade, references: [id])
+  fighted  Boolean @default(false)
+  achieved Boolean @default(false)
+
+  @@unique([dojoId, dinozId])
+  @@index([dojoId])
+}
+
+model DojoChallengeHistory {
+  id         String   @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  dojoId     String   @db.Uuid
+  dojo       Dojo     @relation(fields: [dojoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  myDinozId  Int
+  opponentId Int
+  challenge  String
+  victory    Boolean
+  achieved   Boolean
+  archivedAt DateTime @default(now()) @db.Date
+
+  @@index([dojoId])
+}
+
+model UsernameHistory {
+  id       Int     @id @default(autoincrement())
+  username String  @db.VarChar
+  playerId String? @db.Uuid
+  player   Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([playerId])
+}
+
+model PlayerDinozShop {
+  id       Int     @id(map: "PK_046dc73096360ffb3c1cca7fe72") @default(autoincrement())
+  raceId   Int
+  display  String  @db.VarChar
+  playerId String? @db.Uuid
+  player   Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_c79ab61aa32fe6e81c03a7d87d1")
+
+  @@map("player_dinoz_shop")
+}
+
+model PlayerDemonShop {
+  id                 Int                    @id @default(autoincrement())
+  raceId             Int
+  display            String                 @db.VarChar
+  nextUpElementId    Int
+  nextUpAltElementId Int
+  nbrUpFire          Int
+  nbrUpWood          Int
+  nbrUpWater         Int
+  nbrUpLightning     Int
+  nbrUpAir           Int
+  seed               String                 @default(dbgenerated("uuid_generate_v4()"))
+  skills             DemonSkill[]
+  unlockableSkills   DemonSkillUnlockable[]
+  playerId           String?                @db.Uuid
+  player             Player?                @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("player_demon_shop")
+}
+
+model DemonSkill {
+  id      Int             @id @default(autoincrement())
+  skillId Int
+  dinozId Int
+  dinoz   PlayerDemonShop @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([skillId, dinozId])
+  @@map("demon_skill")
+}
+
+model DemonSkillUnlockable {
+  id      Int             @id @default(autoincrement())
+  skillId Int
+  dinozId Int
+  dinoz   PlayerDemonShop @relation(fields: [dinozId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([skillId, dinozId])
+  @@map("demon_skill_unlockable")
+}
+
+model PlayerGather {
+  id       Int     @id(map: "PK_aafad0867df96551953200209c7") @default(autoincrement())
+  place    Int
+  type     Int
+  grid     Int[]
+  playerId String? @db.Uuid
+  player   Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_86eed52f66f7126e4dc7a998cdf")
+
+  @@index([playerId])
+  @@map("player_gather")
+}
+
+model PlayerIngredient {
+  id           Int     @id(map: "PK_3ae5ca9730144d7456c16386869") @default(autoincrement())
+  ingredientId Int
+  quantity     Int
+  playerId     String? @db.Uuid
+  player       Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_ad198392886a52e7f184474a0d6")
+
+  @@unique([ingredientId, playerId])
+  @@index([playerId])
+  @@map("player_ingredient")
+}
+
+model PlayerItem {
+  id       Int     @id(map: "PK_47496d16c61f1b09af5c2399993") @default(autoincrement())
+  itemId   Int
+  quantity Int
+  playerId String? @db.Uuid
+  player   Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_21535fcb93f8613fd893b74b08b")
+
+  @@unique([itemId, playerId])
+  @@index([playerId])
+  @@map("player_item")
+}
+
+model PlayerQuest {
+  id          Int     @id(map: "PK_8cb4cc9b423807c511f24c0faa3") @default(autoincrement())
+  questId     Int
+  progression Int
+  tracking    Int     @default(0)
+  playerId    String? @db.Uuid
+  player      Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_1b5b041fab3362c845c142ca3b0")
+
+  @@unique([questId, playerId])
+  @@index([playerId])
+  @@map("player_quest")
+}
+
+model PlayerReward {
+  id       Int     @id(map: "PK_6602753ecef4920f197de910599") @default(autoincrement())
+  rewardId Int
+  playerId String? @db.Uuid
+  player   Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_9cf142b3a6fa3e0faec7f8debfb")
+
+  @@unique([rewardId, playerId])
+  @@index([playerId])
+  @@map("player_reward")
+}
+
+model Ranking {
+  id         Int     @id(map: "PK_bf82b8f271e50232e6a3fcb09a9") @default(autoincrement())
+  dinozCount Int     @default(0)
+  points     Int     @default(0)
+  average    Int     @default(0)
+  completion Int     @default(0)
+  dojo       Int     @default(0)
+  playerId   String? @unique(map: "REL_3ac96196d0a3851989be8c52a9") @db.Uuid
+  player     Player? @relation(fields: [playerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_3ac96196d0a3851989be8c52a9a")
+
+  @@index([playerId])
+  @@map("ranking")
+}
+
+model Secret {
+  key   String @id @db.VarChar
+  value String @db.VarChar
+
+  @@map("secret")
+}
+
+model OfferItem {
+  id           Int     @id @default(autoincrement())
+  offerId      Int
+  itemId       Int
+  quantity     Int
+  isIngredient Boolean
+  offer        Offer   @relation(fields: [offerId], onDelete: Cascade, references: [id])
+}
+
+model OfferBid {
+  id       Int     @id @default(autoincrement())
+  offerId  Int
+  value    Int
+  userId   String? @db.Uuid
+  userName String
+  offer    Offer   @relation(fields: [offerId], references: [id])
+  user     Player? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Offer {
+  id           Int         @id @default(autoincrement())
+  endDate      DateTime
+  dinozId      Int?
+  total        Int
+  status       OfferStatus @default(ONGOING)
+  dinozDetails String?
+  sellerId     String?     @db.Uuid
+  sellerName   String
+  /// Offers ended before the seller was paid at claim time were already paid when they ended
+  sellerPaid   Boolean     @default(false)
+  dinoz        Dinoz?      @relation(fields: [dinozId], references: [id])
+  seller       Player?     @relation(fields: [sellerId], references: [id], onDelete: SetNull)
+  bids         OfferBid[]
+  items        OfferItem[]
+}
+
+model Log {
+  id          Int      @id @default(autoincrement())
+  dinozId     Int?
+  type        LogType
+  values      String[] @default([])
+  createdAt   DateTime @default(now()) @db.Timestamp(6)
+  playerId    String?  @db.Uuid
+  playerOldId String
+  dinoz       Dinoz?   @relation(fields: [dinozId], references: [id])
+  player      Player?  @relation(fields: [playerId], references: [id])
+
+  @@index([playerId, dinozId, type])
+  @@index([type])
+  @@index([values], type: Gin)
+}
+
+model DinozCatch {
+  id        Int    @id @default(autoincrement())
+  dinozId   Int
+  hp        Int
+  monsterId String
+  dinoz     Dinoz  @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+}
+
+model PlayerTracking {
+  id       Int    @id @default(autoincrement())
+  stat     String
+  quantity Int
+  playerId String @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([stat, playerId])
+  @@index([playerId])
+  @@map("playerTracking")
+}
+
+model Pantheon {
+  id         Int           @id @default(autoincrement())
+  motif      PantheonMotif
+  dinozId    Int?
+  date       DateTime      @default(now()) @db.Timestamp(6)
+  indicator  Int?
+  playerId   String?       @db.Uuid
+  playerName String
+  image      Bytes?
+  dinoz      Dinoz?        @relation(fields: [dinozId], references: [id])
+  player     Player?       @relation(fields: [playerId], references: [id])
+}
+
+model Clan {
+  id                        Int                            @id @default(autoincrement())
+  name                      String                         @unique
+  treasureValue             Int                            @default(0)
+  creationDate              DateTime                       @default(now()) @db.Timestamp(6)
+  banner                    Bytes?
+  leaderId                  String                         @unique @db.Uuid
+  langs                     Lang[]                         @default([fr])
+  castle                    ClanCastle?
+  leader                    Player                         @relation("leader", fields: [leaderId], references: [id])
+  history                   ClanHistory[]
+  joinRequests              ClanJoinRequest[]
+  members                   ClanMember[]                   @relation("member")
+  pages                     ClanPage[]
+  ingredients               ClanIngredient[]
+  discussion                ClanMessage[]
+  attackingWars             ClanWar[]                      @relation("attacker")
+  defendingWars             ClanWar[]                      @relation("defender")
+  clanWarRanking            ClanWarRanking[]
+  players                   Player[]
+  targetedCases             Moderation[]                   @relation("TargetClanRelation")
+  warWon                    ClanWar[]                      @relation("warWon")
+  championshipRegistrations ClanChampionshipRegistration[]
+  championshipHomeMatches   ClanChampionshipMatch[]        @relation("championshipHome")
+  championshipAwayMatches   ClanChampionshipMatch[]        @relation("championshipAway")
+  eventContributions        EventClanContribution[]
+}
+
+model ClanCastle {
+  id           Int                @id @default(autoincrement())
+  clanId       Int                @unique
+  placeId      Int
+  clan         Clan               @relation(fields: [clanId], references: [id])
+  maxLife      Int                @default(300)
+  currentLife  Int                @default(300)
+  defender     Dinoz[]
+  defenseOrder Int[]              @default([])
+  repairs      ClanCastleRepair[]
+}
+
+model ClanCastleRepair {
+  id           Int        @id @default(autoincrement())
+  castleId     Int
+  castle       ClanCastle @relation(fields: [castleId], references: [id], onDelete: Cascade)
+  startedAt    DateTime   @default(now()) @db.Timestamp(6)
+  endsAt       DateTime   @db.Timestamp(6)
+  hpPerTick    Int
+  frequency    Int // en minutes
+  totalTicks   Int // = REPAIR_MAX_TICKS
+  appliedTicks Int        @default(0)
+
+  @@index([castleId])
+  @@map("clan_castle_repair")
+}
+
+model ClanJoinRequest {
+  id       Int      @id @default(autoincrement())
+  clanId   Int
+  date     DateTime @default(now()) @db.Timestamp(6)
+  playerId String   @unique @db.Uuid
+  clan     Clan     @relation(fields: [clanId], references: [id])
+  player   Player   @relation("clanRequest", fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+model ClanWar {
+  id String @id @default(uuid()) @db.Uuid
+
+  eventId        String    @db.Uuid
+  event          ClanEvent @relation(fields: [eventId], references: [id])
+  attackerClanId Int
+  defenderClanId Int
+  attacker       Clan      @relation("attacker", fields: [attackerClanId], references: [id])
+  defender       Clan      @relation("defender", fields: [defenderClanId], references: [id])
+
+  startedAt DateTime @default(now())
+  endsAt    DateTime
+
+  isCastleDestroyed Boolean @default(false)
+  winnerClanId      Int?
+  winner            Clan?   @relation("warWon", fields: [winnerClanId], references: [id])
+
+  @@index([startedAt(sort: Desc)])
+  @@index([attackerClanId])
+  @@index([defenderClanId])
+}
+
+model ClanWarRanking {
+  id Int @id @default(autoincrement())
+
+  clanId Int
+  clan   Clan @relation(fields: [clanId], references: [id], onDelete: Cascade)
+
+  eventId String    @db.Uuid
+  event   ClanEvent @relation(fields: [eventId], references: [id])
+
+  reputation Float @default(100)
+
+  downtimeCount Int @default(0)
+
+  castleStandingStreak Int @default(0)
+  castleDownStreak     Int @default(0)
+
+  totalPWin  Int @default(0)
+  totalPLost Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([clanId, eventId])
+  @@index([eventId, reputation])
+  @@map("clan_war_ranking")
+}
+
+model ClanEvent {
+  id                        String                         @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  eventType                 ClanEventType
+  startDate                 DateTime                       @db.Timestamp(6)
+  endDate                   DateTime                       @db.Timestamp(6)
+  config                    String                         @db.Text
+  clanWarRankings           ClanWarRanking[]
+  clanWars                  ClanWar[]
+  championshipRegistrations ClanChampionshipRegistration[]
+  championshipMatches       ClanChampionshipMatch[]
+}
+
+model ClanChampionshipRegistration {
+  id             Int       @id @default(autoincrement())
+  eventId        String    @db.Uuid
+  clanId         Int?
+  /// Snapshot of the clan name, kept when the clan is deleted
+  clanName       String
+  registeredById String    @db.Uuid
+  registeredAt   DateTime  @default(now()) @db.Timestamp(6)
+  /// 0-based Swiss rounds in which the clan had a bye (counted as a win)
+  byeRounds      Int[]     @default([])
+  event          ClanEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  clan           Clan?     @relation(fields: [clanId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, clanId])
+  @@map("clan_championship_registration")
+}
+
+model ClanChampionshipMatch {
+  id           String                      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  eventId      String                      @db.Uuid
+  /// 0-based round index (display as round + 1)
+  round        Int
+  homeClanId   Int?
+  awayClanId   Int?
+  /// Snapshots of the clan names, kept when a clan is deleted
+  homeClanName String
+  awayClanName String
+  startsAt     DateTime                    @db.Timestamp(6)
+  endsAt       DateTime                    @db.Timestamp(6)
+  placeId      Int?
+  westClanId   Int?
+  /// cell index = y * 20 + x
+  obstacles    Int[]                       @default([])
+  homeScore    Int                         @default(0)
+  awayScore    Int                         @default(0)
+  ticksApplied Int                         @default(0)
+  /// Bumped on every board change, pushed to the match channel
+  version      Int                         @default(0)
+  status       ClanChampionshipMatchStatus @default(scheduled)
+  winnerClanId Int?
+  event        ClanEvent                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  homeClan     Clan?                       @relation("championshipHome", fields: [homeClanId], references: [id], onDelete: SetNull)
+  awayClan     Clan?                       @relation("championshipAway", fields: [awayClanId], references: [id], onDelete: SetNull)
+  pieces       ClanChampionshipPiece[]
+  fights       ClanChampionshipFight[]
+  frames       ClanChampionshipFrame[]
+
+  @@index([eventId, round])
+  @@map("clan_championship_match")
+}
+
+model ClanChampionshipPiece {
+  id           Int                        @id @default(autoincrement())
+  matchId      String                     @db.Uuid
+  dinozId      Int
+  playerId     String                     @db.Uuid
+  clanId       Int
+  state        ClanChampionshipPieceState @default(onBoard)
+  x            Int?
+  y            Int?
+  actionPoints Int                        @default(0)
+  match        ClanChampionshipMatch      @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  dinoz        Dinoz                      @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, dinozId])
+  @@index([matchId, state])
+  @@map("clan_championship_piece")
+}
+
+model ClanChampionshipFight {
+  id                   Int                   @id @default(autoincrement())
+  matchId              String                @db.Uuid
+  archiveId            String                @unique @db.Uuid
+  attackerClanId       Int
+  attackerWon          Boolean
+  participantDinozIds  Int[]
+  participantPlayerIds String[]              @db.Uuid
+  deadDinozIds         Int[]
+  createdAt            DateTime              @default(now()) @db.Timestamp(6)
+  match                ClanChampionshipMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+  @@map("clan_championship_fight")
+}
+
+/// Omniscient snapshot of a match board, written on every board version: the match replay.
+model ClanChampionshipFrame {
+  id           Int                   @id @default(autoincrement())
+  matchId      String                @db.Uuid
+  version      Int
+  createdAt    DateTime              @default(now()) @db.Timestamp(6)
+  /// What changed the board since the previous frame (ReplayEvent[])
+  events       Json
+  homeScore    Int
+  awayScore    Int
+  ticksApplied Int
+  /// Every piece of the match (ReplayPieceState[])
+  pieces       Json
+  match        ClanChampionshipMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, version])
+  @@map("clan_championship_frame")
+}
+
+model ClanIngredient {
+  id           Int  @id @default(autoincrement())
+  ingredientId Int
+  quantity     Int
+  clanId       Int
+  clan         Clan @relation(fields: [clanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([ingredientId, clanId])
+  @@map("clan_ingredient")
+}
+
+model ClanMessage {
+  id         Int      @id @default(autoincrement())
+  clanId     Int
+  date       DateTime @default(now()) @db.Timestamp(6)
+  content    String
+  authorId   String?  @db.Uuid
+  authorName String
+  author     Player?  @relation(fields: [authorId], references: [id])
+  clan       Clan     @relation(fields: [clanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([id, clanId])
+  @@index([clanId])
+  @@map("clan_messages")
+}
+
+model ClanHistory {
+  id            Int      @id @default(autoincrement())
+  clanId        Int
+  date          DateTime @default(now()) @db.Timestamp(6)
+  type          String   @default("CLAN_CREATED")
+  authorId      String?  @db.Uuid
+  authorMessage String
+  author        Player?  @relation(fields: [authorId], references: [id])
+  clan          Clan     @relation(fields: [clanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model ClanMember {
+  id       Int      @id @default(autoincrement())
+  clanId   Int
+  dateJoin DateTime @default(now()) @db.Timestamp(6)
+  nickname String?
+  rights   String[] @default([])
+  donation Int      @default(0)
+  playerId String   @unique @db.Uuid
+  clan     Clan     @relation("member", fields: [clanId], references: [id])
+  player   Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([clanId])
+}
+
+model ClanPage {
+  id      Int     @id @default(autoincrement())
+  home    Boolean
+  public  Boolean
+  name    String
+  content String  @default("")
+  clanId  Int
+  Clan    Clan    @relation(fields: [clanId], references: [id])
+
+  @@index([clanId])
+}
+
+model Moderation {
+  id           Int               @id @default(autoincrement())
+  dinozId      Int?
+  reason       ModerationReason
+  comment      String
+  banDate      DateTime?
+  banEndDate   DateTime?
+  sorted       ModerationAction?
+  reporterId   String?           @db.Uuid
+  targetId     String            @db.Uuid
+  dinoz        Dinoz?            @relation(fields: [dinozId], references: [id])
+  reporter     Player?           @relation("ReporterRelation", fields: [reporterId], references: [id])
+  target       Player            @relation("TargetRelation", fields: [targetId], references: [id])
+  bannedUser   Player?           @relation("AcceptedBan")
+  targetClanId Int?
+  targetClan   Clan?             @relation("TargetClanRelation", fields: [targetClanId], references: [id], onDelete: SetNull)
+  /// Reports open for longer than the account deletion grace period no longer block the deletion
+  createdAt    DateTime          @default(now())
+}
+
+model Conversation {
+  id              String         @id @default(dbgenerated("uuid_generate_v4()"))
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  title           String
+  pinnedMessageId Int?           @unique
+  createdById     String?        @db.Uuid
+  playerId        String?        @db.Uuid
+  createdByName   String
+  createdBy       Player?        @relation("CreatedConversations", fields: [createdById], references: [id])
+  pinnedMessage   Message?       @relation("PinnedMessage", fields: [pinnedMessageId], references: [id])
+  Player          Player?        @relation(fields: [playerId], references: [id])
+  messages        Message[]      @relation("ConversationMessages")
+  participants    Participants[]
+}
+
+model Participants {
+  id             Int          @id @default(autoincrement())
+  conversationId String
+  joinedAt       DateTime     @default(now())
+  playerId       String?      @db.Uuid
+  playerName     String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  player         Player?      @relation(fields: [playerId], references: [id])
+}
+
+model Message {
+  id             Int           @id @default(autoincrement())
+  content        String
+  createdAt      DateTime      @default(now())
+  conversationId String
+  senderId       String?       @db.Uuid
+  senderName     String
+  pinnedIn       Conversation? @relation("PinnedMessage")
+  conversation   Conversation  @relation("ConversationMessages", fields: [conversationId], references: [id])
+  sender         Player?       @relation(fields: [senderId], references: [id])
+}
+
+model Notification {
+  id       String               @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  message  String
+  severity NotificationSeverity @default(info)
+  link     String?
+  read     Boolean              @default(false)
+  date     DateTime             @default(now()) @db.Timestamp(6)
+  playerId String               @db.Uuid
+  player   Player               @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, read])
+  @@index([date])
+}
+
+model FightArchive {
+  id                    String          @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  fighters              String          @db.Text
+  steps                 String          @db.Text
+  seed                  String          @db.VarChar(255)
+  result                Boolean         @db.Boolean
+  playerId              String?         @db.Uuid
+  player                Player?         @relation("PlayerRelation", fields: [playerId], references: [id])
+  leftPlayerId          String?         @db.Uuid
+  leftPlayer            Player?         @relation("LeftPlayerRelation", fields: [leftPlayerId], references: [id])
+  rightPlayerId         String?         @db.Uuid
+  rightPlayer           Player?         @relation("RightPlayerRelation", fields: [rightPlayerId], references: [id])
+  tournamentStep        Int             @default(0)
+  slot                  Int             @default(0)
+  createdDate           DateTime        @default(now()) @db.Timestamp(6)
+  Tournament            Tournament?     @relation(fields: [tournamentId], references: [id])
+  tournamentTeamLeftId  String?         @db.Uuid
+  tournamentTeamLeft    TournamentTeam? @relation("LeftTeamRelation", fields: [tournamentTeamLeftId], references: [id])
+  tournamentTeamRightId String?         @db.Uuid
+  tournamentTeamRight   TournamentTeam? @relation("RightTeamRelation", fields: [tournamentTeamRightId], references: [id])
+  tournamentId          String?         @db.Uuid
+  metadata              String?         @db.Text
+  FightWatched          FightWatched[]
+  FBTournament          FBTournament?   @relation(fields: [FBTournamentId], references: [id])
+  FBTournamentId        String?         @db.Uuid
+  FBTournamentLeft      GameDinoz?      @relation("LeftTeamRelationFB", fields: [FBTournamentLeftId], references: [id])
+  FBTournamentLeftId    Int?
+  FBTournamentRight     GameDinoz?      @relation("RightTeamRelationFB", fields: [FBTournamentRightId], references: [id])
+  FBTournamentRightId   Int?
+
+  @@index([tournamentId, tournamentStep])
+  @@index([createdDate])
+  @@index([leftPlayerId, createdDate])
+  @@index([rightPlayerId, createdDate])
+}
+
+model FightWatched {
+  id             String       @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  fight          FightArchive @relation(fields: [fightArchiveId], references: [id], onDelete: Cascade)
+  player         Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  playerId       String       @db.Uuid
+  /// A favorite keeps its archive past the retention period (see cron/purgeFightArchives).
+  favorite       Boolean
+  favoriteDate   DateTime?    @db.Timestamp(6)
+  fightArchiveId String       @db.Uuid
+
+  @@unique([playerId, fightArchiveId])
+  @@index([playerId, fightArchiveId])
+  @@index([playerId, favorite])
+  @@index([fightArchiveId, favorite])
+}
+
+model Tournament {
+  id             String           @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  date           DateTime         @default(now()) @db.Timestamp(6)
+  formatName     String           @default("ffa") @db.Text
+  teamSize       Int              @default(1)
+  raceMinimum    Int              @default(1)
+  poison         Boolean          @default(true)
+  teamRace       String           @db.Text
+  levelLimit     Int              @default(50)
+  participants   TournamentTeam[]
+  fights         FightArchive[]
+  cashPrice      Int              @default(0)
+  nextRound      DateTime         @default(now())
+  /// Key of the meta archetype (races, restrictive, ffa, echo)
+  metaArchetype  String           @default("ffa") @db.Text
+  /// Resolved rules of the sub archetype (see core TournamentRules)
+  rules          Json             @default("{}") @db.JsonB
+  /// Race of the day for each day of the qualification
+  featuredRaces  Int[]            @default([])
+  /// Sub archetypes proposed to the vote for the next tournament
+  nextCandidates Json?            @db.JsonB
+  nextPollId     Int?
+  qualifPool     DojoQualifPool[]
+
+  @@index([id, date])
+}
+
+/// Dinoz that were part of a qualification team, used as opponent pool for the next qualifications
+model DojoQualifPool {
+  id           String     @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  tournamentId String     @db.Uuid
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  dinozId      Int
+  dinoz        Dinoz      @relation(fields: [dinozId], references: [id], onDelete: Cascade)
+  raceId       Int
+  level        Int
+
+  @@unique([tournamentId, dinozId])
+  @@index([tournamentId, raceId])
+}
+
+model TournamentTeam {
+  id                String         @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  dojoId            String?        @db.Uuid
+  dojo              Dojo?
+  dinoz             Dinoz[]
+  teamCount         Int            @default(1)
+  Tournament        Tournament?    @relation(fields: [tournamentId], references: [id])
+  tournamentId      String?        @db.Uuid
+  FightArchiveLeft  FightArchive[] @relation("LeftTeamRelation")
+  FightArchiveRight FightArchive[] @relation("RightTeamRelation")
+
+  @@unique([dojoId, tournamentId])
+  @@index([dojoId])
+}
+
+model FBTournament {
+  id           String         @id @unique @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  date         DateTime       @default(now()) @db.Timestamp(6)
+  teamRace     String         @db.Text
+  demon        Boolean        @default(false)
+  levelLimit   Int            @default(50)
+  participants GameDinoz[]
+  fights       FightArchive[]
+  cashPrice    Int            @default(0)
+  nextRound    DateTime       @default(now())
+  winnerId     Int?
+
+  @@index([id, date])
+}
+
+model GameDinoz {
+  id                 Int                    @id() @default(autoincrement())
+  name               String                 @db.VarChar
+  raceId             Int
+  level              Int
+  nextUpElementId    Int
+  nextUpAltElementId Int
+  display            String                 @db.VarChar
+  life               Int
+  maxLife            Int
+  experience         Int
+  nbrUpFire          Int
+  nbrUpWood          Int
+  nbrUpWater         Int
+  nbrUpLightning     Int
+  nbrUpAir           Int
+  canChangeName      Boolean                @default(false)
+  createdDate        DateTime               @default(now()) @db.Timestamp(6)
+  seed               String                 @default(dbgenerated("uuid_generate_v4()"))
+  usage              GameDinozUsage
+  playerId           String?                @db.Uuid
+  player             Player?                @relation(fields: [playerId], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "FK_064135f23ecaf0207af9926d7c9")
+  items              DinozItem[]
+  dinozItemsToDinoz  DinozItemToDinoz[]
+  skills             DinozSkill[]
+  unlockableSkills   DinozSkillUnlockable[]
+  status             DinozStatus[]
+  FBTournament       FBTournament?          @relation(fields: [FBTournamentId], references: [id])
+  FBTournamentId     String?                @db.Uuid
+  FightArchiveLeft   FightArchive[]         @relation("LeftTeamRelationFB")
+  FightArchiveRight  FightArchive[]         @relation("RightTeamRelationFB")
+
+  @@index([usage])
+  @@map("gamedinoz")
+}
+
+model Events {
+  event            EventType
+  /// Year the event occurrence started; rows of past seasons are kept as an archive.
+  season           Int
+  playerId         String    @db.Uuid
+  player           Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  totalProgression Int
+  dailyProgression Int
+
+  @@id([event, season, playerId])
+}
+
+/// Event points a player scored for a clan: the clan ranking sums them, so they stay with the clan
+/// the player belonged to when he scored them, whatever clan he joins afterwards.
+model EventClanContribution {
+  event    EventType
+  /// Same season as Events.season.
+  season   Int
+  clanId   Int
+  clan     Clan      @relation(fields: [clanId], references: [id], onDelete: Cascade)
+  playerId String    @db.Uuid
+  player   Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  points   Int       @default(0)
+
+  @@id([event, season, clanId, playerId])
+  @@index([event, season, clanId])
+}
+
+/// Closure of an event occurrence: written once, in the same transaction as the ranking archive and the
+/// rewards, so its primary key keeps a second run (restart, other instance) from paying twice.
+model EventClosure {
+  event    EventType
+  season   Int
+  closedAt DateTime           @default(now()) @db.Timestamp(6)
+  ranking  EventClanRanking[]
+
+  @@id([event, season])
+}
+
+/// Final clan ranking of a closed event occurrence (competition ranking: tied clans share a rank). No foreign
+/// key to Clan: the archive outlives the clan, whose name is copied.
+model EventClanRanking {
+  event    EventType
+  season   Int
+  clanId   Int
+  clanName String
+  rank     Int
+  score    Int
+  closure  EventClosure @relation(fields: [event, season], references: [event, season], onDelete: Cascade)
+
+  @@id([event, season, clanId])
+  @@index([event, season, rank])
+}
+
+/// What a rank reward grid belongs to: `ownerId` is the id of the owner in its own table (a ClanEvent uuid for a
+/// clan championship). Generic on purpose: any ranked event can store its grid here.
+enum RankRewardScope {
+  clanChampionship
+}
+
+/// One tier of a rank reward grid: ranks [fromRank, toRank] (toRank null = every rank from fromRank on) get
+/// `rewards` ([{ item, quantity }]). Tiers of a grid never overlap (checked by the application).
+model RankRewardTier {
+  id       Int             @id @default(autoincrement())
+  scope    RankRewardScope
+  ownerId  String
+  fromRank Int
+  toRank   Int?
+  rewards  Json
+
+  @@unique([scope, ownerId, fromRank])
+}
+
+model ServerState {
+  action    ServerAction @id @unique
+  nextCheck DateTime
+}
+
+enum ServerAction {
+  checkBans
+  healRestingDinoz
+  itinerantMerchant
+  midnightReset
+  prospector
+}
+
+enum GameDinozUsage {
+  FBTournament
+}
+
+enum UnavailableReason {
+  frozen
+  sacrificed
+  selling
+  superdom
+  resting
+  unfreezing
+  defending
+  restingAttack
+  dungeon
+  unsacrificing
+  clanChampionship
+}
+
+enum Lang {
+  fr
+  en
+  de
+  es
+}
+
+enum PantheonMotif {
+  race
+  epic
+}
+
+enum ModerationReason {
+  multi
+  dinozName
+  accountName
+  avatar
+  customText
+  other
+  clanBanner
+  clanBehavior
+  clanPages
+  clanOther
+}
+
+enum ModerationAction {
+  closed
+  warning
+  shortBan
+  mediumBan
+  longBan
+  infiniteBan
+}
+
+enum OfferStatus {
+  ONGOING
+  ENDED
+  CANCELLED
+  CLAIMED
+}
+
+enum AdminRole {
+  ADMIN
+  MODERATOR
+  PLAYER
+  BETA
+  AMPHI
+}
+
+enum LogType {
+  ItemUsed
+  ItemBought
+  GoldWon
+  GoldLost
+  Move
+  LevelUp
+  Fight
+  Death
+  Revive
+  Sacrifice
+  Unsacrifice
+  MissionStep
+  MissionFinished
+  MissionCanceled
+  Gather
+  CreateDinoz
+  ChangeDinozOrder
+  AdminUpdateDinoz
+  AdminAddStatus
+  AdminRemoveStatus
+  AdminAddSkill
+  AdminRemoveSkill
+  AdminAddUnlockableSkill
+  AdminRemoveUnlockableSkill
+  AdminAddMoney
+  AdminRemoveMoney
+  AdminAddReward
+  AdminRemoveReward
+  AdminAddItem
+  AdminRemoveItem
+  AdminAddIngredient
+  AdminRemoveIngredient
+  AdminUpdateQuest
+  AdminUpdatePlayer
+  AdminUpdateSecret
+  AdminUpdateClan
+  IngredientSold
+  XPEarned
+  HPLost
+  PlayerCreated
+  PlayerConnected
+  LBDone
+  OfferNew
+  OfferBid
+  OfferCancelled
+  OfferExpired
+  OfferWon
+  GridFinished
+  ItemFound
+  ClanWarCastleBuilt
+  ClanWarDeclared
+  ClanWarForfeited
+  ClanWarDefenderAdded
+  ClanWarDefenderRemoved
+  ClanWarDefenseOrderUpdated
+  ClanWarCastleAttacked
+  ClanWarCastleRepaired
+  ClanWarResolved
+  BypassGatheringGridUpdated
+}
+
+enum NotificationSeverity {
+  info
+  success
+  warning
+  error
+  offerWon
+  offerExpired
+  offerEnded
+  ban
+  reward
+  scenario
+  event
+  newClanApply
+  clanApplyAccepted
+  clanLeadershipTransfer
+  message
+  clanWar
+}
+
+enum NewsType {
+  update
+  information
+  war
+  war_mana
+  championship
+  tid_start
+  tid_vote
+  tid_end
+  event_christmas
+  story
+  announce
+}
+
+enum EventType {
+  CHRISTMAS
+  VALENTINE
+}
+
+enum ClanEventType {
+  war
+  mana_war
+  championship
+}
+
+enum DungeonType {
+  cavern
+  crypt
+  egypt
+  forest
+  hell
+  ruin
+  sewer
+  stone
+}
+
+model DungeonRun {
+  id          String   @id @default(cuid())
+  posX        Int      @map("pos_x")
+  posY        Int      @map("pos_y")
+  posL        Int      @map("pos_l")
+  revealed    String   @default("[]")
+  // Cell keys ("l,x,y") of the monster teams this player has beaten.
+  defeated    String   @default("[]")
+  // Key indices (door.key / item.v in the sealed layout) this player has picked up.
+  keys        String   @default("[]")
+  // Cell keys ("l,x,y") of the doors this player has unlocked.
+  opened      String   @default("[]")
+  // Scenario indices (IScenario item.v) this player has read / been granted.
+  scenarios   String   @default("[]")
+  // Cell keys ("l,x,y") of the gold piles this player has collected.
+  gold        String   @default("[]")
+  // Cell keys ("l,x,y") of the healing cells this player has used up for good.
+  healed      String   @default("[]")
+  // The healing cell ("l,x,y") the party healed on and is still standing on: as
+  // many items as they like until they step off, which spends it into `healed`.
+  healPending String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  playerId    String   @db.Uuid
+  player      Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  dungeonId   String   @db.Uuid
+  dungeon     Dungeon  @relation(fields: [dungeonId], references: [id], onDelete: Cascade)
+  // The dinoz that opened this run — only it can move/resume/exit it. Its
+  // current followers (Dinoz.leaderId) ARE the rest of the team: no separate
+  // roster to desync, since a dead/pulled dinoz is disconnected immediately.
+  // Optional: the run outlives its leader (SetNull) — deleting the dinoz
+  // shouldn't wipe out the run's progress.
+  leaderId    Int?
+  leader      Dinoz?   @relation("DungeonRunLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+
+  @@unique([playerId, dungeonId])
+  @@unique([leaderId])
+  @@index([id])
+  @@index([playerId, dungeonId])
+  @@map("dungeon_run")
+}
+
+model Dungeon {
+  id               String      @id() @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  name             String      @unique @default("")
+  cipher           Bytes
+  iv               Bytes
+  tag              Bytes
+  type             DungeonType
+  // Approximate total level of each monster team in this maze.
+  level            Int         @default(1)
+  // MonsterTeam[] — rolled once at creation, identical for every player: cell + composition per monster-guarded passage.
+  monsters         String      @default("[]")
+  // DungeonScenario[] with raw popup text (ex-DungeonList catalog: '[]' used to mean
+  // "look up DungeonList by name" — every dungeon now carries its own scenarios).
+  scenarios        String      @default("[]")
+  // Place the dungeon-enter action appears at; null = no place gate (ex-builder
+  // dungeons with no DungeonList entry).
+  placeStart       Int?
+  // Place returned to on exit. Not read by dungeonService yet (same as before this column existed).
+  placeEnd         Int?
+  // Serialized Condition (core/src/models/npc/NpcConditions.mts), gates the enter
+  // action on top of the place gate. '{}' = always true.
+  condition        String      @default("{}")
+  // Monster[] pool this dungeon's teams are rolled from at (re)generation — distinct
+  // from `monsters`, which holds the already-rolled MonsterTeam[] result.
+  monsterPool      String      @default("[]")
+  // Fight background keys (core/src/models/fight/FightBackgroundList.mts) this dungeon draws
+  // from at each fight; '[]' falls back to the placeStart place's own background.
+  fightBackgrounds String      @default("[]")
+  // Lets a dungeon be created (and its layout/pool tuned) without going live yet —
+  // gates the dinoz-side enter action.
+  isActive         Boolean     @default(true)
+
+  dungeonRuns DungeonRun[]
+
+  @@index([id])
+  @@map("dungeon")
+}
+
+enum ClanChampionshipMatchStatus {
+  scheduled
+  live
+  finished
+}
+
+enum ClanChampionshipPieceState {
+  onBoard
+  left
+  dead
+}
