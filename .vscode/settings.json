@@ -1,0 +1,19 @@
+{
+	"typescript.preferences.importModuleSpecifier": "relative",
+  "search.exclude": {
+    "prisma/**/*": true
+  },
+  "eslint.workingDirectories": [
+    "./ed-ui",
+    "./ed-be",
+    "./core"
+  ],
+  "prisma.fileWatcher": false,
+  "editor.formatOnSave": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

@@ -1,0 +1,62 @@
+.DS_Store
+**/dist/
+/ed-be/dist/
+/ed-be/coverage/
+/ed-be/junit.xml
+/core/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+ts-out/
+
+# Editor directories and files
+.idea
+*.code-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.iml
+
+###############################################################################
+# Dependencies                                                                #
+###############################################################################
+# Node dependencies directory
+node_modules/
+# Yarn without Zero-Installs
+# https://yarnpkg.com/advanced/qa#which-files-should-be-gitignored
+.yarn/*
+**/.yarn/*
+!.yarn/releases
+!**/.yarn/releases
+!.yarn/plugins
+!**/.yarn/plugins
+!.yarn/sdks
+!**/.yarn/sdks
+!.yarn/versions
+!**/.yarn/versions
+.pnp.*
+# We only use `yarn.lock` files, ensure npm's `package-lock.json` is not commited
+package-lock.json
+
+# Config file
+etwin.toml
+config_development.toml
+.env.development
+eternaltwin.local.toml
+Eternaltwin/eternaltwin.local.toml
+ed-be/localhost.pem
+ed-be/localhost-key.pem
+
+# Prisma
+prisma/*.js
+prisma/runtime/*
+!prisma/generate-enums-wrapper.js
+
+dino-renderer/cache/*
+
+# Playwright e2e outputs
+/e2e/test-results/
+/e2e/playwright-report/
+/e2e/blob-report/
