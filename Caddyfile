@@ -1,0 +1,17 @@
+:{$PORT:8080} {
+    @websockets {
+        header Connection *Upgrade*
+        header Upgrade websocket
+    }
+    reverse_proxy @websockets 127.0.0.1:8082
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8081
+    }
+
+    handle {
+        root * /app/ed-ui/dist
+        try_files {path} /index.html
+        file_server
+    }
+}
