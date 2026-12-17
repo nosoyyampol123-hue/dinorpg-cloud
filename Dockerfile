@@ -7,7 +7,7 @@ COPY . .
 RUN yarn install --immutable || yarn install
 
 # Generar el cliente de Prisma y sus tipos antes de compilar TypeScript
-RUN cd ed-be && yarn prisma generate && yarn prisma:postgenerate && cd ..
+RUN cd ed-be && DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy" yarn prisma generate && yarn prisma:postgenerate && cd ..
 
 ARG VITE_API_URL
 ARG VITE_API_RELEASE_CHANNEL=production
