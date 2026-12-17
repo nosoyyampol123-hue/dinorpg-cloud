@@ -6,8 +6,8 @@ RUN corepack enable
 COPY . .
 RUN yarn install --immutable || yarn install
 
-# Generar el cliente de Prisma y sus tipos antes de compilar TypeScript
-RUN cd ed-be && DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy" yarn prisma generate && yarn prisma:postgenerate && cd ..
+# Generar el cliente de Prisma, enums y restaurar package.json de @drpg/prisma
+RUN cd ed-be && DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy" yarn prisma generate && yarn prisma:postgenerate && cp ../prisma/package.reference.json ../prisma/package.json && cd ..
 
 ARG VITE_API_URL
 ARG VITE_API_RELEASE_CHANNEL=production
