@@ -6,12 +6,16 @@ RUN corepack enable
 COPY . .
 RUN yarn install --immutable || yarn install
 
+# Generar el cliente de Prisma y sus tipos antes de compilar TypeScript
+RUN cd ed-be && yarn prisma generate && yarn prisma:postgenerate && cd ..
+
 ARG VITE_API_URL
 ARG VITE_API_RELEASE_CHANNEL=production
 ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_API_RELEASE_CHANNEL=$VITE_API_RELEASE_CHANNEL
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-RUN yarn run build:render && yarn run build:back && yarn run build:front
+RUN yarn run build:core && yarn run build:render && yarn run build:back && yarn run build:front
 
 FROM node:22-bookworm-slim
 
